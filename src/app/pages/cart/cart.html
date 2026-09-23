@@ -1,1 +1,105 @@
-<p>cart works!</p>
+<header class="navbar">
+  <h1>TyreXpress</h1>
+  <p>Shopping Cart</p>
+</header>
+
+<main class="container">
+  @if (errorMessage()) {
+    <div class="alert alert-danger">
+      {{ errorMessage() }}
+    </div>
+  }
+
+  <section class="card">
+    <h2>Active Cart Session</h2>
+    <div class="form-group inline">
+      <input
+        type="text"
+        [(ngModel)]="customerIdInput"
+        placeholder="Enter Customer ID (e.g. CUST101)"
+      />
+      <button
+        (click)="loadOrCreateCart()"
+        [disabled]="loading()"
+        class="btn btn-primary"
+      >
+        Load / Create Cart
+      </button>
+    </div>
+
+    @if (activeCart()) {
+      <p class="status-success">
+        Active Cart ID: <strong>{{ activeCart()?.cartId }}</strong>
+        (Customer: {{ activeCart()?.customerId }})
+      </p>
+    }
+  </section>
+
+  @if (activeCart()) {
+    <section class="card">
+      <h2>Add Item to Cart</h2>
+      <form (submit)="addItem()" class="form-grid">
+        <div class="form-group">
+          <label for="productId">Product ID</label>
+          <input
+            id="productId"
+            type="text"
+            [(ngModel)]="productIdInput"
+            name="productId"
+            placeholder="e.g. TYRE-195-65R15"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label for="quantity">Quantity</label>
+          <input
+            id="quantity"
+            type="number"
+            [(ngModel)]="quantityInput"
+            name="quantity"
+            min="1"
+            required
+          />
+        </div>
+        <button type="submit" [disabled]="loading()" class="btn btn-success">
+          Add Item
+        </button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Cart Items</h2>
+      <table class="table">
+        <thead>
+        <tr>
+          <th>Item ID</th>
+          <th>Product ID</th>
+          <th>Quantity</th>
+          <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+          @for (item of cartItems(); track item.cartItemId) {
+            <tr>
+              <td>{{ item.cartItemId }}</td>
+              <td>{{ item.productId }}</td>
+              <td>{{ item.quantity }}</td>
+              <td>
+                <button
+                  (click)="deleteItem(item.cartItemId)"
+                  class="btn btn-danger"
+                >
+                  Delete
+                </button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="4" class="text-center">Cart is currently empty.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </section>
+  }
+</main>
