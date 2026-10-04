@@ -6,6 +6,7 @@ import { Products } from './pages/products/products';
 import { ProductDetails } from './pages/product-details/product-details';
 import { Cart } from './pages/cart/cart';
 import { Checkout } from './pages/checkout/checkout';
+import { PaymentComponent } from './pages/payment/payment';
 
 export const routes: Routes = [
   {
@@ -35,6 +36,10 @@ export const routes: Routes = [
   {
     path: 'checkout',
     component: Checkout
+  },
+  {
+    path: 'payment',
+    component: PaymentComponent
   },
   {
     path: '**',
