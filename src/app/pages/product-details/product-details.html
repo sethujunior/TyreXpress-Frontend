@@ -1,1 +1,22 @@
-<p>product-details works!</p>
+<main class="detail-page">
+	<a class="detail-back" [routerLink]="product()?.category === 'RIM' ? '/rims' : '/tyres'">
+		← Back to {{ product()?.category === 'RIM' ? 'rims' : 'tyres' }}
+	</a>
+	@if (product(); as selectedProduct) {
+		<article class="detail-product">
+			<div class="detail-image">
+				<img [ngSrc]="selectedProduct.image" [alt]="selectedProduct.name" [width]="selectedProduct.imageWidth" [height]="selectedProduct.imageHeight" priority>
+				<span class="detail-badge">{{ selectedProduct.category }}</span>
+			</div>
+			<div class="detail-info">
+				<span class="detail-brand">{{ selectedProduct.brand }}</span>
+				<h1>{{ selectedProduct.name }}</h1>
+				<p class="detail-size">Size: {{ selectedProduct.size }}</p>
+				<p class="detail-stock">{{ selectedProduct.stock }}</p>
+				<p class="detail-price">{{ selectedProduct.price }}</p>
+			</div>
+		</article>
+	} @else {
+		<p class="detail-missing">Product not found.</p>
+	}
+</main>

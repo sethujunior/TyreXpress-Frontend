@@ -1,1 +1,47 @@
-<p>products works!</p>
+<nav class="navbar">
+	<div class="navbar-container">
+		<a class="logo" routerLink="/">
+			<span class="logo-text">Tyre<span>Xpress</span></span>
+		</a>
+		<div class="nav-links">
+			<a routerLink="/">Home</a>
+			<a routerLink="/tyres">Tyres</a>
+			<a routerLink="/rims">Rims</a>
+			<a href="#">About</a>
+			<a href="#">Contact</a>
+		</div>
+		<div class="nav-actions">
+			<a routerLink="/login" class="login-btn">Login</a>
+			<a routerLink="/register" class="register-btn">Register</a>
+		</div>
+	</div>
+</nav>
+
+<main class="catalog-page">
+	<div class="catalog-heading">
+		<h1>{{ heading }}</h1>
+		<span>{{ products.length }} products</span>
+	</div>
+	<div class="catalog-grid">
+		@for (product of products; track product.id) {
+			<div class="catalog-card">
+				<a class="catalog-product-link" [routerLink]="['/products', product.id]">
+					<div class="catalog-image">
+						<img [ngSrc]="product.image" [alt]="product.name" [width]="product.imageWidth" [height]="product.imageHeight" [priority]="$first">
+						<span class="catalog-badge">{{ product.category }}</span>
+					</div>
+					<div class="catalog-info">
+						<span class="catalog-brand">{{ product.brand }}</span>
+						<h2>{{ product.name }}</h2>
+						<p>Size: {{ product.size }}</p>
+						<span class="catalog-stock">{{ product.stock }}</span>
+						<strong>{{ product.price }}</strong>
+					</div>
+				</a>
+				<div class="catalog-actions">
+					<button class="add-cart" type="button">Add to Cart</button>
+				</div>
+			</div>
+		}
+	</div>
+</main>

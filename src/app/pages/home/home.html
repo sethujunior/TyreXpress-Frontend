@@ -6,8 +6,8 @@
 
         <div class="nav-links">
             <a href="#">Home</a>
-            <a href="#">Tyres</a>
-            <a href="#">Rims</a>
+            <a routerLink="/tyres">Tyres</a>
+            <a routerLink="/rims">Rims</a>
             <a href="#">About</a>
             <a href="#">Contact</a>
         </div>
@@ -35,11 +35,11 @@
             do this every day.
         </p>
         <div class="hero-buttons">
-            <a href="#" class="primary-btn">
+            <a routerLink="/tyres" class="primary-btn">
                 Shop tyres
             </a>
 
-            <a href="#" class="secondary-btn">
+            <a routerLink="/rims" class="secondary-btn">
                 Browse rims
             </a>
         </div>
@@ -54,100 +54,34 @@
                 Best-selling performance and touring tyres this month.
             </p>
         </div>
-        <a href="#" class="view-all">
+        <a routerLink="/tyres" class="view-all">
             View all tyres →
         </a>
     </div>
 
     <div class="products-grid">
-        <!-- TYRE 1 -->
-        <div class="product-card">
-            <div class="product-image">
-                <!-- IMAGE SPACE -->
-                <div class="image-placeholder">
-                    TYRE IMAGE
+        @for (product of tyres; track product.id) {
+            <div class="product-card">
+                <a class="product-card-link" [routerLink]="['/products', product.id]">
+                    <div class="product-image">
+                        <img [ngSrc]="product.image" [alt]="product.name" [width]="product.imageWidth" [height]="product.imageHeight" [priority]="$first">
+                        <span class="type-badge">{{ product.category }}</span>
+                    </div>
+                    <div class="product-info">
+                        <div class="brand-rating">
+                            <span class="brand">{{ product.brand }}</span>
+                        </div>
+                        <h3>{{ product.name }}</h3>
+                        <p class="size">Size: {{ product.size }}</p>
+                        <span class="stock">{{ product.stock }}</span>
+                        <div class="price">{{ product.price }}</div>
+                    </div>
+                </a>
+                <div class="product-action">
+                    <button class="add-cart">Add to Cart</button>
                 </div>
-                <span class="type-badge">TYRE</span>
             </div>
-            <div class="product-info">
-                <div class="brand-rating">
-                    <span class="brand">BRIDGESTONE</span>
-                </div>
-                <h3>Potenza Sport Performance Tyre</h3>
-                <p class="size">
-                    Size: 225/45 R17
-                </p>
-                <span class="stock">
-                    In stock · 24
-                </span>
-                <div class="price">
-                    R 2 199,00
-                </div>
-
-                <button class="add-cart">
-                    Add to Cart
-                </button>
-            </div>
-        </div>
-
-
-        <!-- TYRE 2 -->
-        <div class="product-card">
-            <div class="product-image">
-                <!-- IMAGE SPACE -->
-                <div class="image-placeholder">
-                    TYRE IMAGE
-                </div>
-                <span class="type-badge">TYRE</span>
-            </div>
-            <div class="product-info">
-                <div class="brand-rating">
-                    <span class="brand">MICHELIN</span>
-                </div>
-                <h3>Primacy 4+ Touring Tyre</h3>
-                <p class="size">
-                    Size: 205/55 R16
-                </p>
-                <span class="stock">
-                    In stock · 40
-                </span>
-                <div class="price">
-                    R 1 749,00
-                </div>
-                <button class="add-cart">
-                    Add to Cart
-                </button>
-            </div>
-        </div>
-
-        <!-- TYRE 3 -->
-        <div class="product-card">
-            <div class="product-image">
-                <!-- IMAGE SPACE -->
-                <div class="image-placeholder">
-                    TYRE IMAGE
-                </div>
-                <span class="type-badge">TYRE</span>
-            </div>
-            <div class="product-info">
-                <div class="brand-rating">
-                    <span class="brand">GOODYEAR</span>
-                </div>
-                <h3>Wrangler AT Adventure Tyre</h3>
-                <p class="size">
-                    Size: 265/65 R17
-                </p>
-                <span class="stock">
-                    In stock · 12
-                </span>
-                <div class="price">
-                    R 3 099,00
-                </div>
-                <button class="add-cart">
-                Add to Cart
-                </button>
-            </div>
-        </div>
+        }
     </div>
 </section>
 
@@ -160,101 +94,35 @@
                 Alloy wheels that change the whole car.
             </p>
         </div>
-        <a href="#" class="view-all">
+        <a routerLink="/rims" class="view-all">
             View all rims →
         </a>
     </div>
 
 
     <div class="products-grid">
-        <!-- RIM 1 -->
-        <div class="product-card">
-            <div class="product-image">
-                <!-- IMAGE SPACE -->
-                <div class="image-placeholder">
-                    RIM IMAGE
+        @for (product of rims; track product.id) {
+            <div class="product-card">
+                <a class="product-card-link" [routerLink]="['/products', product.id]">
+                    <div class="product-image">
+                        <img [ngSrc]="product.image" [alt]="product.name" [width]="product.imageWidth" [height]="product.imageHeight" [priority]="$first">
+                        <span class="type-badge">{{ product.category }}</span>
+                    </div>
+                    <div class="product-info">
+                        <div class="brand-rating">
+                            <span class="brand">{{ product.brand }}</span>
+                        </div>
+                        <h3>{{ product.name }}</h3>
+                        <p class="size">Size: {{ product.size }}</p>
+                        <span class="stock">{{ product.stock }}</span>
+                        <div class="price">{{ product.price }}</div>
+                    </div>
+                </a>
+                <div class="product-action">
+                    <button class="add-cart">Add to Cart</button>
                 </div>
-                <span class="type-badge">RIM</span>
             </div>
-            <div class="product-info">
-                <div class="brand-rating">
-                    <span class="brand">BBS</span>
-                </div>
-                <h3>CI-R Matte Black Alloy Rim</h3>
-                <p class="size">
-                    Size: 18" × 8.5J
-                </p>
-                <span class="stock">
-                    In stock · 16
-                </span>
-                <div class="price">
-                    R 4 999,00
-                </div>
-                <button class="add-cart">
-                    Add to Cart
-                </button>
-            </div>
-        </div>
-
-
-        <!-- RIM 2 -->
-        <div class="product-card">
-            <div class="product-image">
-                <!-- IMAGE SPACE -->
-                <div class="image-placeholder">
-                    RIM IMAGE
-                </div>
-                <span class="type-badge">RIM</span>
-            </div>
-            <div class="product-info">
-                <div class="brand-rating">
-                    <span class="brand">ENKEI</span>
-                </div>
-                <h3>RPF1 Silver Lightweight Rim</h3>
-                <p class="size">
-                    Size: 17" × 8.0J
-                </p>
-                <span class="stock">
-                    In stock · 22
-                </span>
-                <div class="price">
-                    R 5 499,00
-                </div>
-                <button class="add-cart">
-                    Add to Cart
-                </button>
-            </div>
-        </div>
-
-
-        <!-- RIM 3 -->
-        <div class="product-card">
-            <div class="product-image">
-                <!-- IMAGE SPACE -->
-                <div class="image-placeholder">
-                    RIM IMAGE
-                </div>
-                <span class="type-badge">RIM</span>
-            </div>
-            <div class="product-info">
-                <div class="brand-rating">
-                    <span class="brand">OZ RACING</span>
-                </div>
-                <h3>Superturismo Gloss Black Rim</h3>
-                <p class="size">
-                    Size: 19" × 9.0J
-                </p>
-                <span class="stock">
-                    In stock · 8 left
-                </span>
-                <div class="price">
-                    R 6 299,00
-                </div>
-                <button class="add-cart">
-                     Add to Cart
-                </button>
-            </div>
-        </div>
+        }
     </div>
 </section>
 
