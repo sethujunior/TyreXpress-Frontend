@@ -1,10 +1,12 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { Payment } from './payment';
+import * as PaymentModule from './payment';
+
+const Payment = (PaymentModule as any).default ?? (PaymentModule as any).Payment;
 
 describe('Payment', () => {
-  let component: Payment;
-  let fixture: ComponentFixture<Payment>;
+  let component: any;
+  let fixture: ComponentFixture<any>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({

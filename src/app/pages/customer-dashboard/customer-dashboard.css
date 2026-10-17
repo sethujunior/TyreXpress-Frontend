@@ -1,0 +1,201 @@
+.dashboard {
+  min-height: 100vh;
+  background: #f6f7f9;
+  font-family: Arial, sans-serif;
+  color: #202020;
+}
+.dashboard-header {
+  display: flex;
+  position: sticky;
+  top: 0;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 7%;
+  background: #fff;
+  border-bottom: 1px solid #e5e5e5;
+}
+.logo {
+  text-decoration: none;
+  font-size: 26px;
+  font-weight: 800;
+  color: #171717;
+}
+.logo span {
+  color: #f58220;
+}
+.dashboard-header nav {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+.dashboard-header nav a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 600;
+}
+.dashboard-header button {
+  background: #171717;
+  color: white;
+  border: 0;
+  padding: 11px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.dashboard-content {
+  max-width: 1200px;
+  margin: auto;
+  padding: 45px 25px;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+}
+.cart-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+  text-decoration: none;
+  padding: 8px;
+}
+.cart-link:hover {
+  color: #e85d32;
+}
+.cart-count {
+  position: absolute;
+  top: -5px;
+  right: -7px;
+  background: #e85d32;
+  color: #fff;
+  border-radius: 50%;
+  min-width: 17px;
+  height: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.welcome {
+  background: #171717;
+  color: #fff;
+  border-radius: 12px;
+  padding: 35px;
+  margin-bottom: 30px;
+}
+.welcome h1 {
+  font-size: 30px;
+  margin: 0 0 12px;
+}
+.welcome p {
+  color: #ddd;
+  margin: 8px 0;
+}
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+.dashboard-card {
+  background: #fff;
+  border: 1px solid #e7e7e7;
+  border-radius: 12px;
+  padding: 28px;
+}
+.dashboard-card h2 {
+  font-size: 20px;
+  margin: 0 0 12px;
+}
+.dashboard-card p {
+  color: #666;
+  line-height: 1.6;
+}
+.dashboard-card span {
+  display: inline-block;
+  margin-top: 12px;
+  color: #f58220;
+  font-weight: 700;
+}
+.recent-orders {
+  background: #fff;
+  border: 1px solid #e7e7e7;
+  border-radius: 12px;
+  padding: 28px;
+  margin-top: 30px;
+}
+.recent-orders h2 {
+  margin-top: 0;
+}
+.recent-orders p {
+  color: #666;
+}
+
+.orders-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+.orders-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+.orders-table th,
+.orders-table td {
+  padding: 16px;
+  text-align: left;
+  border-bottom: 1px solid #e7e7e7;
+}
+.orders-table th {
+  background: #f6f7f9;
+  color: #171717;
+  font-size: 13px;
+  font-weight: 700;
+}
+.orders-table td {
+  color: #444;
+  font-size: 14px;
+}
+.orders-table tbody tr:hover {
+  background: #fafafa;
+}
+.order-status {
+  display: inline-block;
+  padding: 7px 13px;
+  background: #fff1eb;
+  color: #e85d32;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+@media (max-width: 700px) {
+  .orders-table th,
+  .orders-table td {
+    padding: 12px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 700px) {
+  .dashboard-header {
+    padding: 20px;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .dashboard-header nav {
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .dashboard-content {
+    padding: 25px 15px;
+  }
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+  .welcome h1 {
+    font-size: 24px;
+  }
+}

@@ -1,105 +1,91 @@
-<header class="navbar">
-  <h1>TyreXpress</h1>
-  <p>Shopping Cart</p>
-</header>
+<div class="cart-page">
+  <header class="cart-header">
+    <a routerLink="/" class="brand">TYRE<span>XPRESS</span></a>
+    <a routerLink="/products" class="back-link">← Continue Shopping</a>
+  </header>
 
-<main class="container">
-  @if (errorMessage()) {
-    <div class="alert alert-danger">
-      {{ errorMessage() }}
-    </div>
-  }
-
-  <section class="card">
-    <h2>Active Cart Session</h2>
-    <div class="form-group inline">
-      <input
-        type="text"
-        [(ngModel)]="customerIdInput"
-        placeholder="Enter Customer ID (e.g. CUST101)"
-      />
-      <button
-        (click)="loadOrCreateCart()"
-        [disabled]="loading()"
-        class="btn btn-primary"
-      >
-        Load / Create Cart
-      </button>
+  <main class="cart-container">
+    <div class="page-heading">
+      <p class="eyebrow">YOUR SELECTION</p>
+      <h1>Shopping Cart</h1>
+      <p>Review your items before checkout.</p>
     </div>
 
-    @if (activeCart()) {
-      <p class="status-success">
-        Active Cart ID: <strong>{{ activeCart()?.cartId }}</strong>
-        (Customer: {{ activeCart()?.customerId }})
-      </p>
-    }
-  </section>
+    @if (items().length === 0) {
+      <div class="empty-cart">
+        <div class="empty-icon">🛒</div>
+        <h2>Your cart is empty</h2>
+        <p>Find the perfect tyres and rims for your vehicle.</p>
+        <a routerLink="/products" class="primary-btn">Browse Products →</a>
+      </div>
+    } @else {
+      <div class="cart-layout">
+        <section class="cart-items">
+          <div class="section-heading">
+            <h2>Cart Items ({{ itemCount() }})</h2>
+            <button class="clear-btn" (click)="clearCart()">Clear Cart</button>
+          </div>
 
-  @if (activeCart()) {
-    <section class="card">
-      <h2>Add Item to Cart</h2>
-      <form (submit)="addItem()" class="form-grid">
-        <div class="form-group">
-          <label for="productId">Product ID</label>
-          <input
-            id="productId"
-            type="text"
-            [(ngModel)]="productIdInput"
-            name="productId"
-            placeholder="e.g. TYRE-195-65R15"
-            required
-          />
-        </div>
-        <div class="form-group">
-          <label for="quantity">Quantity</label>
-          <input
-            id="quantity"
-            type="number"
-            [(ngModel)]="quantityInput"
-            name="quantity"
-            min="1"
-            required
-          />
-        </div>
-        <button type="submit" [disabled]="loading()" class="btn btn-success">
-          Add Item
-        </button>
-      </form>
-    </section>
+          @for (item of items(); track item.product.id) {
+            <article class="cart-item">
+              <div class="product-image">
+                <img [src]="item.product.image" [alt]="item.product.name" />
+              </div>
 
-    <section class="card">
-      <h2>Cart Items</h2>
-      <table class="table">
-        <thead>
-        <tr>
-          <th>Item ID</th>
-          <th>Product ID</th>
-          <th>Quantity</th>
-          <th>Actions</th>
-        </tr>
-        </thead>
-        <tbody>
-          @for (item of cartItems(); track item.cartItemId) {
-            <tr>
-              <td>{{ item.cartItemId }}</td>
-              <td>{{ item.productId }}</td>
-              <td>{{ item.quantity }}</td>
-              <td>
-                <button
-                  (click)="deleteItem(item.cartItemId)"
-                  class="btn btn-danger"
-                >
-                  Delete
+              <div class="product-info">
+                <span class="category">{{ item.product.category }}</span>
+                <h3>{{ item.product.name }}</h3>
+                <p>{{ item.product.brand }} · {{ item.product.size }}</p>
+                <strong>{{ item.product.price }}</strong>
+                <button class="remove-btn" (click)="removeItem(item.product.id)">
+                  Remove item
                 </button>
-              </td>
-            </tr>
-          } @empty {
-            <tr>
-              <td colspan="4" class="text-center">Cart is currently empty.</td>
-            </tr>
+              </div>
+
+              <div class="item-actions">
+                <div class="quantity-control">
+                  <button
+                    (click)="decreaseQuantity(item.product.id)"
+                    [disabled]="item.quantity <= 1"
+                  >
+                    −
+                  </button>
+                  <span>{{ item.quantity }}</span>
+                  <button (click)="increaseQuantity(item.product.id)">+</button>
+                </div>
+
+                <strong class="line-total">
+                  {{
+                    formatPrice(itemTotal(cartService.getPrice(item.product) ?? 0, item.quantity))
+                  }}
+                </strong>
+              </div>
+            </article>
           }
-        </tbody>
-      </table>
-    </section>
-  }
-</main>
+        </section>
+
+        <aside class="order-summary">
+          <h2>Order Summary</h2>
+          <div class="summary-row">
+            <span>Subtotal ({{ itemCount() }} items)</span>
+            <strong>{{ formatPrice(subtotal()) }}</strong>
+          </div>
+          <div class="summary-row">
+            <span>Delivery</span>
+            <span>Calculated at checkout</span>
+          </div>
+          <div class="summary-total">
+            <span>Subtotal</span>
+            <strong>{{ formatPrice(subtotal()) }}</strong>
+          </div>
+
+          <button type="button" class="primary-btn" (click)="proceedToCheckout()">
+            Proceed to Checkout →
+          </button>
+
+          <p class="summary-note">Final total confirmed at checkout.</p>
+        </aside>
+      </div>
+    }
+  </main>
+</div>

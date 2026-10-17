@@ -1,80 +1,189 @@
-<div class="payment-container">
-  <div class="payment-header">
-    <h1>Payment Management</h1>
-    <button class="btn-add" (click)="openAddForm()">+ Add Payment</button>
-  </div>
+<div class="payment-page">
+  <header class="payment-header">
+    <a routerLink="/" class="brand">TYRE<span>XPRESS</span></a>
+    <a routerLink="/checkout" class="back-link">← Back to Checkout</a>
+  </header>
 
-  <!-- Add/Edit Form -->
-  <div class="form-card" *ngIf="showForm">
-    <h2>{{ isEditing ? 'Edit Payment' : 'New Payment' }}</h2>
-    <div class="form-group">
-      <label>Payment ID</label>
-      <input [(ngModel)]="newPayment.paymentID" placeholder="PAY-001" [disabled]="isEditing"/>
+  <main class="payment-container">
+    <div class="page-heading">
+      <p class="eyebrow">FINAL STEP</p>
+      <h1>Payment</h1>
+      <p>Review your order and choose your preferred payment method.</p>
     </div>
-    <div class="form-group">
-      <label>Amount (R)</label>
-      <input type="number" [(ngModel)]="newPayment.amount" placeholder="0.00"/>
-    </div>
-    <div class="form-group">
-      <label>Method</label>
-      <select [(ngModel)]="newPayment.method">
-        <option value="CARD">Card</option>
-        <option value="EFT">EFT</option>
-        <option value="CASH">Cash</option>
-      </select>
-    </div>
-    <div class="form-group">
-      <label>Status</label>
-      <select [(ngModel)]="newPayment.status">
-        <option value="PENDING">Pending</option>
-        <option value="PAID">Paid</option>
-        <option value="FAILED">Failed</option>
-        <option value="REFUNDED">Refunded</option>
-      </select>
-    </div>
-    <div class="form-group">
-      <label>Order ID</label>
-      <input [(ngModel)]="newPayment.orderID" placeholder="order-001"/>
-    </div>
-    <div class="form-actions">
-      <button class="btn-save" (click)="savePayment()">Save</button>
-      <button class="btn-cancel" (click)="cancelForm()">Cancel</button>
-    </div>
-  </div>
 
-  <!-- Payments Table -->
-  <div class="table-card">
-    <table>
-      <thead>
-        <tr>
-          <th>Payment ID</th>
-          <th>Amount</th>
-          <th>Method</th>
-          <th>Status</th>
-          <th>Order ID</th>
-          <th>Actions</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr *ngFor="let payment of payments">
-          <td>{{ payment.paymentID }}</td>
-          <td>R {{ payment.amount }}</td>
-          <td>{{ payment.method }}</td>
-          <td>
-            <span [class]="'badge badge-' + payment.status.toLowerCase()">
-              {{ payment.status }}
-            </span>
-          </td>
-          <td>{{ payment.orderID }}</td>
-          <td>
-            <button class="btn-edit" (click)="editPayment(payment)">Edit</button>
-            <button class="btn-delete" (click)="deletePayment(payment.paymentID)">Delete</button>
-          </td>
-        </tr>
-        <tr *ngIf="payments.length === 0">
-          <td colspan="6" class="empty">No payments found</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
+    @if (checkout) {
+      <div class="payment-layout">
+        <div class="payment-content">
+          <section class="payment-card">
+            <h2>Delivery Details</h2>
+
+            <p>
+              <strong>
+                {{ checkout.customer.firstName }}
+                {{ checkout.customer.lastName }}
+              </strong>
+            </p>
+            <p>{{ checkout.customer.email }}</p>
+            <p>{{ checkout.customer.phone }}</p>
+
+            <div class="address-details">
+              <p>{{ checkout.address.street }}</p>
+              <p>{{ checkout.address.city }}, {{ checkout.address.province }}</p>
+              <p>{{ checkout.address.postalCode }}</p>
+
+              @if (checkout.address.instructions) {
+                <p>
+                  <strong>Instructions:</strong>
+                  {{ checkout.address.instructions }}
+                </p>
+              }
+            </div>
+          </section>
+
+          @if (!successMessage) {
+            <section class="payment-card">
+              <h2>Select Payment Method</h2>
+
+              <label class="payment-option">
+                <input
+                  type="radio"
+                  name="paymentMethod"
+                  value="CARD"
+                  [(ngModel)]="selectedMethod"
+                  [disabled]="isProcessing"
+                />
+                <span>
+                  <strong>Card Payment</strong>
+                  <small>Requires a secure payment provider</small>
+                </span>
+              </label>
+
+              <label class="payment-option">
+                <input
+                  type="radio"
+                  name="paymentMethod"
+                  value="EFT"
+                  [(ngModel)]="selectedMethod"
+                  [disabled]="isProcessing"
+                />
+                <span>
+                  <strong>Electronic Funds Transfer (EFT)</strong>
+                  <small>Payment instructions will be provided when configured</small>
+                </span>
+              </label>
+
+              <label class="payment-option">
+                <input
+                  type="radio"
+                  name="paymentMethod"
+                  value="CASH"
+                  [(ngModel)]="selectedMethod"
+                  [disabled]="isProcessing"
+                />
+                <span>
+                  <strong>Cash</strong>
+                  <small>Available subject to store confirmation</small>
+                </span>
+              </label>
+            </section>
+          }
+
+          @if (successMessage) {
+            <section class="payment-card">
+              <div class="payment-success">
+                <h2>✓ Order Placed Successfully!</h2>
+
+                @if (orderNumber !== null) {
+                  <p>
+                    <strong>Order Number:</strong>
+                    #{{ orderNumber }}
+                  </p>
+                }
+
+                <p>{{ successMessage }}</p>
+                <p>
+                  <strong>Payment Method:</strong>
+                  {{ selectedMethod }}
+                </p>
+                <p>
+                  <strong>Payment Status:</strong>
+                  PENDING
+                </p>
+                <p>
+                  Your order has been recorded, but no payment has been charged or verified yet.
+                </p>
+
+                <a routerLink="/products" class="primary-btn"> Continue Shopping → </a>
+              </div>
+            </section>
+          }
+        </div>
+
+        <aside class="payment-summary">
+          <h2>Order Summary</h2>
+
+          <div class="summary-items">
+            @for (item of checkout.items; track item.productId) {
+              <div class="summary-item">
+                <div>
+                  <strong>{{ item.name }}</strong>
+                  <p>Quantity: {{ item.quantity }}</p>
+                </div>
+
+                <strong>
+                  @if (item.unitPrice !== null) {
+                    {{ formatPrice(item.unitPrice * item.quantity) }}
+                  } @else {
+                    Price unavailable
+                  }
+                </strong>
+              </div>
+            }
+          </div>
+
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <strong>{{ formatPrice(checkout.subtotal) }}</strong>
+          </div>
+
+          <div class="summary-row">
+            <span>Delivery</span>
+            <span>To be confirmed</span>
+          </div>
+
+          <div class="summary-total">
+            <span>Subtotal</span>
+            <strong>{{ formatPrice(checkout.subtotal) }}</strong>
+          </div>
+
+          @if (errorMessage) {
+            <p class="error-message">
+              {{ errorMessage }}
+            </p>
+          }
+
+          @if (!successMessage) {
+            <button
+              type="button"
+              class="primary-btn"
+              (click)="continuePayment()"
+              [disabled]="isProcessing"
+            >
+              @if (isProcessing) {
+                Processing Order...
+              } @else {
+                Continue with {{ selectedMethod }} →
+              }
+            </button>
+
+            <p class="secure-note">No payment will be taken at this stage.</p>
+          } @else {
+            <p class="secure-note">
+              Your order has been saved successfully. Payment is pending confirmation.
+            </p>
+          }
+        </aside>
+      </div>
+    }
+  </main>
 </div>

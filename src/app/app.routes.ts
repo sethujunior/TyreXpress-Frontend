@@ -7,42 +7,59 @@ import { ProductDetails } from './pages/product-details/product-details';
 import { Cart } from './pages/cart/cart';
 import { Checkout } from './pages/checkout/checkout';
 import { PaymentComponent } from './pages/payment/payment';
+import { CustomerDashboard } from './pages/customer-dashboard/customer-dashboard';
 
 export const routes: Routes = [
   {
     path: '',
-    component: Home
+    component: Home,
   },
   {
     path: 'login',
-    component: Login
+    component: Login,
   },
   {
     path: 'register',
-    component: Register
+    component: Register,
   },
   {
     path: 'products',
-    component: Products
+    component: Products,
+  },
+
+  {
+    path: 'tyres',
+    component: Products,
+    data: { category: 'TYRE' },
   },
   {
+    path: 'rims',
+    component: Products,
+    data: { category: 'RIM' },
+  },
+
+  {
     path: 'products/:id',
-    component: ProductDetails
+    component: ProductDetails,
   },
   {
     path: 'cart',
-    component: Cart
+    component: Cart,
   },
   {
     path: 'checkout',
-    component: Checkout
+    component: Checkout,
   },
   {
     path: 'payment',
-    component: PaymentComponent
+    component: PaymentComponent,
+  },
+  {
+    path: 'customer-dashboard',
+    component: CustomerDashboard,
   },
   {
     path: '**',
-    redirectTo: ''
-  }
+    redirectTo: '',
+  },
 ];

@@ -1,182 +1,213 @@
 <nav class="navbar">
-    <div class="navbar-container">
-        <a class="logo" href="#">
-            <span class="logo-text">Tyre<span>Xpress</span></span>
-        </a>
+  <div class="navbar-container">
+    <a class="logo" href="#">
+      <span class="logo-text">Tyre<span>Xpress</span></span>
+    </a>
 
-        <div class="nav-links">
-            <a href="#">Home</a>
-            <a routerLink="/tyres">Tyres</a>
-            <a routerLink="/rims">Rims</a>
-            <a href="#">About</a>
-            <a href="#">Contact</a>
-        </div>
-
-        <div class="nav-actions">
-            <a href="/login" class="login-btn">Login</a>
-            <a href="/register" class="register-btn">Register</a>
-        </div>
-
+    <div class="nav-links">
+      <a routerLink="/">Home</a>
+      <a routerLink="/products">Products</a>
+      <a routerLink="/about">About</a>
+      <a routerLink="/contact">Contact</a>
     </div>
+
+    <div class="nav-actions">
+      <a
+        routerLink="/cart"
+        class="cart-link"
+        [attr.aria-label]="'Shopping cart, ' + cartCount() + ' items'"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="21"
+          height="21"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="9" cy="21" r="1"></circle>
+          <circle cx="20" cy="21" r="1"></circle>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+        </svg>
+
+        @if (cartCount() > 0) {
+          <span class="cart-count">{{ cartCount() }}</span>
+        }
+      </a>
+    </div>
+
+    <div class="nav-actions">
+      @if (isLoggedIn) {
+        @if (userRole === 'CUSTOMER') {
+          <a routerLink="/customer-dashboard" class="login-btn">Dashboard</a>
+        } @else if (userRole === 'ADMIN') {
+          <a routerLink="/admin-dashboard" class="login-btn">Admin Dashboard</a>
+        }
+
+        <button type="button" class="register-btn logout-btn" (click)="logout()">Logout</button>
+      } @else {
+        <a routerLink="/login" class="login-btn">Login</a>
+        <a routerLink="/register" class="register-btn">Register</a>
+      }
+    </div>
+  </div>
 </nav>
 
 <section class="hero">
-    <div class="hero-image-space"></div>
-    <div class="hero-overlay"></div>
-    <div class="hero-content">
-        <p class="hero-small-text">TYRES · RIMS </p>
-        <h1>
-            Grip the road with
-            <span>confidence</span>
-        </h1>
-        <p class="hero-description">
-            Premium tyres and alloy rims from the brands you trust —
-            priced fairly, delivered nationwide and fitted by people who
-            do this every day.
-        </p>
-        <div class="hero-buttons">
-            <a routerLink="/tyres" class="primary-btn">
-                Shop tyres
-            </a>
+  <div class="hero-image-space"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-small-text">TYRES · RIMS</p>
+    <h1>
+      Grip the road with
+      <span>confidence</span>
+    </h1>
+    <p class="hero-description">
+      Premium tyres and alloy rims from the brands you trust — priced fairly, delivered nationwide
+      and fitted by people who do this every day.
+    </p>
+    <div class="hero-buttons">
+      <a routerLink="/tyres" class="primary-btn"> Shop tyres </a>
 
-            <a routerLink="/rims" class="secondary-btn">
-                Browse rims
-            </a>
-        </div>
+      <a routerLink="/rims" class="secondary-btn"> Browse rims </a>
     </div>
+  </div>
 </section>
 
 <section class="products-section">
-    <div class="section-heading">
-        <div>
-            <h2>Featured tyres</h2>
-            <p>
-                Best-selling performance and touring tyres this month.
-            </p>
-        </div>
-        <a routerLink="/tyres" class="view-all">
-            View all tyres →
-        </a>
+  <div class="section-heading">
+    <div>
+      <h2>Featured tyres</h2>
+      <p>Best-selling performance and touring tyres this month.</p>
     </div>
+    <a routerLink="/tyres" class="view-all"> View all tyres → </a>
+  </div>
 
-    <div class="products-grid">
-        @for (product of tyres; track product.id) {
-            <div class="product-card">
-                <a class="product-card-link" [routerLink]="['/products', product.id]">
-                    <div class="product-image">
-                        <img [ngSrc]="product.image" [alt]="product.name" [width]="product.imageWidth" [height]="product.imageHeight" [priority]="$first">
-                        <span class="type-badge">{{ product.category }}</span>
-                    </div>
-                    <div class="product-info">
-                        <div class="brand-rating">
-                            <span class="brand">{{ product.brand }}</span>
-                        </div>
-                        <h3>{{ product.name }}</h3>
-                        <p class="size">Size: {{ product.size }}</p>
-                        <span class="stock">{{ product.stock }}</span>
-                        <div class="price">{{ product.price }}</div>
-                    </div>
-                </a>
-                <div class="product-action">
-                    <button class="add-cart">Add to Cart</button>
-                </div>
+  <div class="products-grid">
+    @for (product of $any(this).tyres ?? []; track product.id) {
+      <div class="product-card">
+        <a class="product-card-link" [href]="'/products/' + product.id">
+          <div class="product-image">
+            <img
+              [src]="product.image"
+              [alt]="product.name"
+              [width]="product.imageWidth"
+              [height]="product.imageHeight"
+            />
+            <span class="type-badge">{{ product.category }}</span>
+          </div>
+          <div class="product-info">
+            <div class="brand-rating">
+              <span class="brand">{{ product.brand }}</span>
             </div>
-        }
-    </div>
+            <h3>{{ product.name }}</h3>
+            <p class="size">Size: {{ product.size }}</p>
+            <span class="stock">{{ product.stock }}</span>
+            <div class="price">{{ product.price }}</div>
+          </div>
+        </a>
+
+        <div class="product-action">
+          <button type="button" class="add-cart" (click)="addToCart(product)">
+            {{ addedProductId === product.id ? ' Added to Cart' : 'Add to Cart' }}
+          </button>
+        </div>
+      </div>
+    }
+  </div>
 </section>
 
-
 <section class="products-section rims-section">
-    <div class="section-heading">
-        <div>
-            <h2>Featured rims</h2>
-            <p>
-                Alloy wheels that change the whole car.
-            </p>
-        </div>
-        <a routerLink="/rims" class="view-all">
-            View all rims →
-        </a>
+  <div class="section-heading">
+    <div>
+      <h2>Featured rims</h2>
+      <p>Alloy wheels that change the whole car.</p>
     </div>
+    <a routerLink="/rims" class="view-all"> View all rims → </a>
+  </div>
 
-
-    <div class="products-grid">
-        @for (product of rims; track product.id) {
-            <div class="product-card">
-                <a class="product-card-link" [routerLink]="['/products', product.id]">
-                    <div class="product-image">
-                        <img [ngSrc]="product.image" [alt]="product.name" [width]="product.imageWidth" [height]="product.imageHeight" [priority]="$first">
-                        <span class="type-badge">{{ product.category }}</span>
-                    </div>
-                    <div class="product-info">
-                        <div class="brand-rating">
-                            <span class="brand">{{ product.brand }}</span>
-                        </div>
-                        <h3>{{ product.name }}</h3>
-                        <p class="size">Size: {{ product.size }}</p>
-                        <span class="stock">{{ product.stock }}</span>
-                        <div class="price">{{ product.price }}</div>
-                    </div>
-                </a>
-                <div class="product-action">
-                    <button class="add-cart">Add to Cart</button>
-                </div>
+  <div class="products-grid">
+    @for (product of $any(this).rims ?? []; track product.id) {
+      <div class="product-card">
+        <a class="product-card-link" [href]="'/products/' + product.id">
+          <div class="product-image">
+            <img
+              [src]="product.image"
+              [alt]="product.name"
+              [width]="product.imageWidth"
+              [height]="product.imageHeight"
+            />
+            <span class="type-badge">{{ product.category }}</span>
+          </div>
+          <div class="product-info">
+            <div class="brand-rating">
+              <span class="brand">{{ product.brand }}</span>
             </div>
-        }
-    </div>
+            <h3>{{ product.name }}</h3>
+            <p class="size">Size: {{ product.size }}</p>
+            <span class="stock">{{ product.stock }}</span>
+            <div class="price">{{ product.price }}</div>
+          </div>
+        </a>
+        <div class="product-action">
+          <button type="button" class="add-cart" (click)="addToCart(product)">
+            {{ addedProductId === product.id ? ' Added to Cart' : 'Add to Cart' }}
+          </button>
+        </div>
+      </div>
+    }
+  </div>
 </section>
 
 <footer class="footer">
-    <div class="footer-container">
-        <div class="footer-column brand-column">
-            <a class="logo footer-logo" href="#">
-                <span class="logo-text">
-                    Tyre<span>Xpress</span>
-                </span>
-            </a>
-            <p>
-                South Africa's dedicated tyre and rim
-                store. Premium brands, honest pricing
-                and expert fitment advice since 2016.
-            </p>
+  <div class="footer-container">
+    <div class="footer-column brand-column">
+      <a class="logo footer-logo" routerLink="/">
+        <span class="logo-text"> Tyre<span>Xpress</span> </span>
+      </a>
+      <p>
+        South Africa's dedicated tyre and rim store. Premium brands, honest pricing and expert
+        fitment advice since 2016.
+      </p>
 
-            <div class="socials">
-                <a href="#">f</a>
-                <a href="#">◎</a>
-                <a href="#">𝕏</a>
-            </div>
-        </div>
-
-
-        <div class="footer-column">
-            <h3>SHOP</h3>
-            <a href="#">All tyres</a>
-            <a href="#">All rims</a>
-            <a href="#">Your cart</a>
-        </div>
-
-
-        <div class="footer-column">
-            <h3>COMPANY</h3>
-            <a href="#">About us</a>
-            <a href="#">Contact</a>
-            <a href="#">My account</a>
-            <a href="#">Admin portal</a>
-        </div>
-
-        <div class="footer-column contact-column">
-            <h3>GET IN TOUCH</h3>
-            <p>27 Industrial Road, Wynberg,<br>
-                Johannesburg, 2090
-            </p>
-            <p>011 555 0142</p>
-            <p>sales&#64;tyrexpress.co.za</p>
-        </div>
+      <div class="socials">
+        <a href="#" target="_blank">f</a>
+        <a href="#" target="_blank">◎</a>
+        <a href="#" target="_blank">𝕏</a>
+      </div>
     </div>
 
-    <div class="footer-bottom">
-        <p>
-            © 2026 TyreXpress. All rights reserved.
-        </p>
+    <div class="footer-column">
+      <h3>SHOP</h3>
+      <a routerLink="/tyres">All tyres</a>
+      <a routerLink="/rims">All rims</a>
+      <a routerLink="/cart">Your cart</a>
     </div>
+
+    <div class="footer-column">
+      <h3>COMPANY</h3>
+      <a routerLink="/about">About us</a>
+      <a routerLink="/contact">Contact</a>
+      <a routerLink="/account">My account</a>
+      <a routerLink="/admin">Admin portal</a>
+    </div>
+
+    <div class="footer-column contact-column">
+      <h3>GET IN TOUCH</h3>
+      <p>
+        27 Industrial Road, Wynberg,<br />
+        Johannesburg, 2090
+      </p>
+      <p>011 555 0142</p>
+      <p>sales&#64;tyrexpress.co.za</p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 TyreXpress. All rights reserved.</p>
+  </div>
 </footer>

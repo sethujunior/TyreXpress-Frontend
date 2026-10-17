@@ -1,114 +1,76 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
-import { CartService } from '../../services/cart.service';
-import { Cart as CartModel, CartItem } from '../../models/cart.model';
+import { Router, RouterLink } from '@angular/router';
+import { CartService } from '../../services/cart';
 
 @Component({
   selector: 'app-cart',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, RouterLink],
   templateUrl: './cart.html',
-  styleUrl: './cart.css'
+  styleUrl: './cart.css',
 })
 export class Cart {
-  private readonly cartService = inject(CartService);
+  readonly cartService = inject(CartService);
+  private readonly router = inject(Router);
 
-  readonly activeCart = signal<CartModel | null>(null);
-  readonly cartItems = signal<CartItem[]>([]);
-  readonly loading = signal<boolean>(false);
-  readonly errorMessage = signal<string | null>(null);
+  readonly items = this.cartService.items;
+  readonly itemCount = this.cartService.itemCount;
+  readonly subtotal = this.cartService.subtotal;
 
-  customerIdInput = '';
-  productIdInput = '';
-  quantityInput = 1;
-
-  loadOrCreateCart(): void {
-    const customerId = this.customerIdInput.trim();
-    if (!customerId) {
-      this.errorMessage.set('Please enter a valid Customer ID.');
+  proceedToCheckout(): void {
+    if (this.items().length === 0) {
       return;
     }
 
-    this.loading.set(true);
-    this.errorMessage.set(null);
+    const storedUser = localStorage.getItem('user');
 
-    this.cartService.getAllCarts().subscribe({
-      next: (carts) => {
-        const existingCart = carts.find(c => c.customerId === customerId);
-
-        if (existingCart) {
-          this.activeCart.set(existingCart);
-          this.fetchCartItems(existingCart.cartId!);
-        } else {
-          this.cartService.createCart(customerId).subscribe({
-            next: (newCart) => {
-              this.activeCart.set(newCart);
-              this.fetchCartItems(newCart.cartId!);
-            },
-            error: (err) => this.handleError('Failed to create cart', err)
-          });
-        }
-      },
-      error: (err) => this.handleError('Failed to fetch carts', err)
-    });
-  }
-
-  addItem(): void {
-    const cart = this.activeCart();
-    if (!cart || !cart.cartId) {
-      this.errorMessage.set('No active cart loaded.');
+    if (!storedUser) {
+      this.router.navigate(['/login'], {
+        queryParams: { returnUrl: '/checkout' },
+      });
       return;
     }
 
-    const productId = this.productIdInput.trim();
-    if (!productId || this.quantityInput <= 0) {
-      this.errorMessage.set('Enter a valid Product ID and Quantity.');
-      return;
+    try {
+      const user = JSON.parse(storedUser);
+
+      if (!user.userId || user.role !== 'CUSTOMER') {
+        this.router.navigate(['/login'], {
+          queryParams: { returnUrl: '/checkout' },
+        });
+        return;
+      }
+
+      this.router.navigate(['/checkout']);
+    } catch {
+      this.router.navigate(['/login'], {
+        queryParams: { returnUrl: '/checkout' },
+      });
     }
-
-    this.loading.set(true);
-    this.cartService.addCartItem({
-      cartId: cart.cartId,
-      productId,
-      quantity: this.quantityInput
-    }).subscribe({
-      next: () => {
-        this.productIdInput = '';
-        this.quantityInput = 1;
-        this.fetchCartItems(cart.cartId!);
-      },
-      error: (err) => this.handleError('Failed to add item', err)
-    });
   }
 
-  deleteItem(cartItemId?: number): void {
-    if (!cartItemId) return;
-
-    const cart = this.activeCart();
-    if (!cart || !cart.cartId) return;
-
-    this.loading.set(true);
-    this.cartService.deleteCartItem(cartItemId).subscribe({
-      next: () => this.fetchCartItems(cart.cartId!),
-      error: (err) => this.handleError('Failed to delete item', err)
-    });
+  increaseQuantity(productId: string): void {
+    this.cartService.increaseQuantity(productId);
   }
 
-  private fetchCartItems(cartId: number): void {
-    this.cartService.getAllCartItems().subscribe({
-      next: (items) => {
-        const filtered = items.filter(item => item.cartId === cartId);
-        this.cartItems.set(filtered);
-        this.loading.set(false);
-      },
-      error: (err) => this.handleError('Failed to load cart items', err)
-    });
+  decreaseQuantity(productId: string): void {
+    this.cartService.decreaseQuantity(productId);
   }
 
-  private handleError(message: string, error: unknown): void {
-    console.error(error);
-    this.errorMessage.set(message);
-    this.loading.set(false);
+  removeItem(productId: string): void {
+    this.cartService.removeItem(productId);
+  }
+
+  clearCart(): void {
+    this.cartService.clearCart();
+  }
+
+  formatPrice(amount: number): string {
+    return this.cartService.formatPrice(amount);
+  }
+
+  itemTotal(price: number, quantity: number): number {
+    return price * quantity;
   }
 }

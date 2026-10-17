@@ -1,1 +1,202 @@
-<p>checkout works!</p>
+<div class="checkout-page">
+  <header class="checkout-header">
+    <a routerLink="/" class="brand">TYRE<span>XPRESS</span></a>
+    <a routerLink="/cart" class="back-link">← Back to Cart</a>
+  </header>
+
+  <main class="checkout-container">
+    <div class="page-heading">
+      <p class="eyebrow">ALMOST THERE</p>
+      <h1>Checkout</h1>
+      <p>Complete your details to continue with your order.</p>
+    </div>
+
+    @if (items().length === 0) {
+      <div class="empty-checkout">
+        <h2>Your cart is empty</h2>
+        <p>Add some tyres or rims before checking out.</p>
+        <a routerLink="/products" class="primary-btn">Browse Products</a>
+      </div>
+    } @else {
+      <form
+        #checkoutForm="ngForm"
+        (ngSubmit)="continueToPayment(checkoutForm)"
+        class="checkout-layout"
+      >
+        <div class="checkout-forms">
+          <section class="checkout-card">
+            <div class="section-title">
+              <span class="step-number">1</span>
+              <h2>Contact Information</h2>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="firstName">First Name *</label>
+                <input
+                  id="firstName"
+                  name="firstName"
+                  [(ngModel)]="customer.firstName"
+                  placeholder="Enter first name"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="lastName">Last Name *</label>
+                <input
+                  id="lastName"
+                  name="lastName"
+                  [(ngModel)]="customer.lastName"
+                  placeholder="Enter last name"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input
+                  id="email"
+                  type="email"
+                  name="email"
+                  [(ngModel)]="customer.email"
+                  placeholder="example@email.com"
+                  required
+                  email
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="phone">Phone Number *</label>
+                <input
+                  id="phone"
+                  type="tel"
+                  name="phone"
+                  [(ngModel)]="customer.phone"
+                  placeholder="0821234567"
+                  pattern="[0-9]{10}"
+                  required
+                />
+              </div>
+            </div>
+          </section>
+
+          <section class="checkout-card">
+            <div class="section-title">
+              <span class="step-number">2</span>
+              <h2>Delivery Address</h2>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group full-width">
+                <label for="street">Street Address *</label>
+                <input
+                  id="street"
+                  name="street"
+                  [(ngModel)]="address.street"
+                  placeholder="Street number and name"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="city">City / Town *</label>
+                <input
+                  id="city"
+                  name="city"
+                  [(ngModel)]="address.city"
+                  placeholder="Enter city"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="province">Province *</label>
+                <select id="province" name="province" [(ngModel)]="address.province" required>
+                  <option value="">Select province</option>
+                  @for (province of provinces; track province) {
+                    <option [value]="province">{{ province }}</option>
+                  }
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="postalCode">Postal Code *</label>
+                <input
+                  id="postalCode"
+                  type="text"
+                  name="postalCode"
+                  [(ngModel)]="address.postalCode"
+                  placeholder="2001"
+                  pattern="[0-9]{4}"
+                  maxlength="4"
+                  required
+                />
+              </div>
+
+              <div class="form-group full-width">
+                <label for="instructions">Delivery Instructions (Optional)</label>
+                <textarea
+                  id="instructions"
+                  name="instructions"
+                  [(ngModel)]="address.instructions"
+                  rows="3"
+                  placeholder="Apartment, building or delivery notes"
+                ></textarea>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <aside class="order-summary">
+          <h2>Order Summary</h2>
+          <p class="summary-count">{{ itemCount() }} items in your cart</p>
+
+          <div class="summary-items">
+            @for (item of items(); track item.product.id) {
+              <div class="summary-product">
+                <img [src]="item.product.image" [alt]="item.product.name" />
+                <div class="summary-product-info">
+                  <strong>{{ item.product.name }}</strong>
+                  <span>Qty: {{ item.quantity }}</span>
+                </div>
+                <strong class="product-total">
+                  {{ formatPrice((cartService.getPrice(item.product) ?? 0) * item.quantity) }}
+                </strong>
+              </div>
+            }
+          </div>
+
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <strong>{{ formatPrice(subtotal()) }}</strong>
+          </div>
+
+          <div class="summary-row">
+            <span>Delivery</span>
+            <span>To be confirmed</span>
+          </div>
+
+          <div class="summary-total">
+            <span>Subtotal</span>
+            <strong>{{ formatPrice(subtotal()) }}</strong>
+          </div>
+
+          @if (errorMessage) {
+            <p class="error-message">{{ errorMessage }}</p>
+          }
+
+          <button
+            type="submit"
+            class="primary-btn"
+            [disabled]="loadingCustomer || customerId === null"
+          >
+            {{ loadingCustomer ? 'Loading Customer...' : 'Continue to Payment →' }}
+          </button>
+
+          <p class="secure-note">Your order details will be reviewed before payment.</p>
+        </aside>
+      </form>
+    }
+  </main>
+</div>

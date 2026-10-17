@@ -8,10 +8,9 @@ import { HttpClient } from '@angular/common/http';
   standalone: true,
   imports: [FormsModule],
   templateUrl: './login.html',
-  styleUrl: './login.css'
+  styleUrl: './login.css',
 })
 export class Login {
-
   email = '';
   password = '';
   rememberMe = false;
@@ -19,36 +18,30 @@ export class Login {
 
   constructor(
     private http: HttpClient,
-    private router: Router
+    private router: Router,
   ) {}
 
   login() {
-
     this.errorMessage = '';
 
     const loginRequest = {
       email: this.email,
-      password: this.password
+      password: this.password,
     };
 
-    this.http.post<any>(
-      'http://localhost:8080/users/login',
-      loginRequest
-    )
-    .subscribe({next: (user) => {
-        console.log('Login successful:', user);
+    this.http.post<any>('http://localhost:8080/users/login', loginRequest).subscribe({
+      next: (user) => {
         localStorage.setItem('user', JSON.stringify(user));
         if (user.role === 'CUSTOMER') {
           this.router.navigate(['/customer-dashboard']);
         } else if (user.role === 'ADMIN') {
           this.router.navigate(['/admin-dashboard']);
         }
-
       },
       error: (error) => {
         console.error('Login failed:', error);
         this.errorMessage = 'Invalid email or password.';
-      }
+      },
     });
   }
 }

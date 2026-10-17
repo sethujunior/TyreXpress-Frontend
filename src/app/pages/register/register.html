@@ -1,6 +1,5 @@
 <nav class="navbar">
   <div class="navbar-container">
-
     <a class="logo" href="/">
       <span class="logo-text">Tyre<span>Xpress</span></span>
     </a>
@@ -17,78 +16,150 @@
       <a href="/login" class="login-btn">Login</a>
       <a href="/register" class="register-btn">Register</a>
     </div>
-
   </div>
 </nav>
 
 <div class="auth-page">
-
   <div class="register-card">
-
     <h1>Create your account</h1>
-    <p class="subtitle">
-      It takes under a minute and unlocks order tracking and saved addresses.
-    </p>
-    <form>
+    <p class="subtitle">It takes under a minute and unlocks order tracking and saved addresses.</p>
+
+    <form #registerForm="ngForm" (ngSubmit)="register(registerForm)">
       <div class="form-grid">
-
         <div class="form-group">
-          <label for="phone">Phone number</label>
-          <input type="tel" id="phone" placeholder="+27 82 000 0000">
+          <label for="phone">Phone number *</label>
+          <input
+            type="tel"
+            id="phone"
+            name="phone"
+            [(ngModel)]="form.phone"
+            placeholder="0821234567"
+            pattern="[0-9]{10}"
+            maxlength="10"
+            required
+          />
         </div>
 
         <div class="form-group">
-          <label for="firstName">First name</label>
-          <input type="text" id="firstName" placeholder="First name">
+          <label for="firstName">First name *</label>
+          <input
+            type="text"
+            id="firstName"
+            name="firstName"
+            [(ngModel)]="form.firstName"
+            placeholder="First name"
+            required
+          />
         </div>
 
         <div class="form-group">
-          <label for="lastName">Last name</label>
-          <input type="text" id="lastName" placeholder="Last name">
+          <label for="lastName">Last name *</label>
+          <input
+            type="text"
+            id="lastName"
+            name="lastName"
+            [(ngModel)]="form.lastName"
+            placeholder="Last name"
+            required
+          />
         </div>
 
         <div class="form-group">
-          <label for="email">Email address</label>
-          <input type="email" id="email" placeholder="you@example.co.za">
+          <label for="email">Email address *</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            [(ngModel)]="form.email"
+            placeholder="you@example.co.za"
+            required
+            email
+          />
         </div>
 
         <div class="form-group">
-          <label for="password">Password</label>
-          <input type="password" id="password" placeholder="••••••••">
+          <label for="password">Password *</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            [(ngModel)]="form.password"
+            placeholder="Enter password"
+            minlength="8"
+            required
+          />
         </div>
       </div>
 
       <h2>ADDRESS</h2>
+
       <div class="form-group">
-        <label for="street">Street address</label>
-        <input type="text" id="street" placeholder="14 Pretorius Street, Unit 6">
+        <label for="street">Street address *</label>
+        <input
+          type="text"
+          id="street"
+          name="street"
+          [(ngModel)]="form.street"
+          placeholder="14 Pretorius Street, Unit 6"
+          required
+        />
       </div>
 
-
       <div class="form-grid">
-
         <div class="form-group">
-          <label for="city">City</label>
-          <input type="text" id="city" placeholder="Johannesburg">
+          <label for="city">City *</label>
+          <input
+            type="text"
+            id="city"
+            name="city"
+            [(ngModel)]="form.city"
+            placeholder="Johannesburg"
+            required
+          />
         </div>
 
         <div class="form-group">
-          <label for="province">Province</label>
-          <input type="text" id="province" placeholder="Gauteng">
+          <label for="province">Province *</label>
+          <input
+            type="text"
+            id="province"
+            name="province"
+            [(ngModel)]="form.province"
+            placeholder="Gauteng"
+            required
+          />
         </div>
 
         <div class="form-group">
-          <label for="postalCode">Postal code</label>
-          <input type="text" id="postalCode" placeholder="2001">
+          <label for="postalCode">Postal code *</label>
+          <input
+            type="text"
+            id="postalCode"
+            name="postalCode"
+            [(ngModel)]="form.postalCode"
+            placeholder="2001"
+            pattern="[0-9]{4}"
+            maxlength="4"
+            required
+          />
         </div>
 
         <div class="form-group">
           <label for="country">Country</label>
-          <input type="text" id="country" value="South Africa">
+          <input type="text" id="country" name="country" [(ngModel)]="form.country" readonly />
         </div>
       </div>
-      <button type="submit" class="submit-btn">
-        Create account
+
+      @if (errorMessage) {
+        <p class="error-message">{{ errorMessage }}</p>
+      }
+
+      @if (successMessage) {
+        <p class="success-message">{{ successMessage }}</p>
+      }
+
+      <button type="submit" class="submit-btn" [disabled]="isSubmitting">
+        {{ isSubmitting ? 'Creating Account...' : 'Create account' }}
       </button>
     </form>
 
@@ -99,20 +170,18 @@
   </div>
 </div>
 
-
 <footer class="footer">
   <div class="footer-container">
     <div class="footer-column brand-column">
       <a class="logo footer-logo" href="/">
-        <span class="logo-text">
-          Tyre<span>Xpress</span>
-        </span>
+        <span class="logo-text">Tyre<span>Xpress</span></span>
       </a>
+
       <p>
-        South Africa's dedicated tyre and rim
-        store. Premium brands, honest pricing
-        and expert fitment advice since 2016.
+        South Africa's dedicated tyre and rim store. Premium brands, honest pricing and expert
+        fitment advice since 2016.
       </p>
+
       <div class="socials">
         <a href="#">f</a>
         <a href="#">◎</a>
@@ -138,7 +207,7 @@
     <div class="footer-column contact-column">
       <h3>GET IN TOUCH</h3>
       <p>
-        27 Industrial Road, Wynberg,<br>
+        27 Industrial Road, Wynberg,<br />
         Johannesburg, 2090
       </p>
       <p>011 555 0142</p>
@@ -147,9 +216,6 @@
   </div>
 
   <div class="footer-bottom">
-    <p>
-      © 2026 TyreXpress. All rights reserved.
-    </p>
+    <p>© 2026 TyreXpress. All rights reserved.</p>
   </div>
-
 </footer>
