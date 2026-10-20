@@ -8,6 +8,7 @@ import { Cart } from './pages/cart/cart';
 import { Checkout } from './pages/checkout/checkout';
 import { PaymentComponent } from './pages/payment/payment';
 import { CustomerDashboard } from './pages/customer-dashboard/customer-dashboard';
+import { OrderHistory } from './pages/order-history/order-history';
 
 export const routes: Routes = [
   {
@@ -58,6 +59,13 @@ export const routes: Routes = [
     path: 'customer-dashboard',
     component: CustomerDashboard,
   },
+  { 
+    path: 'orders', component: OrderHistory 
+
+  },
+{ 
+  path: '**', redirectTo: '' 
+},
   {
     path: '**',
     redirectTo: '',
