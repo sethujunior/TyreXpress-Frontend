@@ -1,0 +1,131 @@
+<div class="tracking-page">
+  <header class="dashboard-header">
+    <a routerLink="/" class="logo">Tyre<span>Xpress</span></a>
+
+    <nav>
+      <a routerLink="/">Home</a>
+      <a routerLink="/products">Shop Products</a>
+
+      <div class="nav-actions">
+        <a
+          routerLink="/cart"
+          class="cart-link"
+          [attr.aria-label]="'Shopping cart, ' + cartCount() + ' items'"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="21"
+            height="21"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+
+          @if (cartCount() > 0) {
+            <span class="cart-count">{{ cartCount() }}</span>
+          }
+        </a>
+      </div>
+
+      <button type="button" (click)="logout()">Logout</button>
+    </nav>
+  </header>
+
+  <main class="tracking-content">
+    <a routerLink="/customer-dashboard" class="back-link"> ← Back to Dashboard </a>
+
+    <section class="page-heading">
+      <h1>Track Orders</h1>
+      <p>Check the current status of your purchases.</p>
+    </section>
+
+    @if (loading) {
+      <div class="tracking-card">
+        <p>Loading your orders...</p>
+      </div>
+    } @else if (errorMessage) {
+      <div class="tracking-card">
+        <p class="error-message">{{ errorMessage }}</p>
+      </div>
+    } @else if (orders.length === 0) {
+      <div class="tracking-card empty-state">
+        <h2>No orders to track</h2>
+        <p>You haven't placed any orders yet.</p>
+        <a routerLink="/products" class="shop-btn">Start Shopping →</a>
+      </div>
+    } @else {
+      <section class="tracking-card">
+        <h2>Select an Order</h2>
+        <p class="section-description">Choose an order below to view its progress.</p>
+
+        <div class="order-list">
+          @for (order of orders; track order.orderId) {
+            <button
+              type="button"
+              class="order-option"
+              [class.selected]="selectedOrder?.orderId === order.orderId"
+              (click)="selectOrder(order)"
+            >
+              <span class="order-info">
+                <strong>Order #{{ order.orderId }}</strong>
+                <small>{{ order.date }}</small>
+              </span>
+
+              <span class="order-info-right">
+                <strong>R {{ order.totalAmount.toFixed(2) }}</strong>
+                <span class="status-text">{{ order.status }}</span>
+              </span>
+            </button>
+          }
+        </div>
+      </section>
+
+      @if (selectedOrder) {
+        <section class="tracking-card">
+          <div class="tracking-heading">
+            <div>
+              <h2>Order #{{ selectedOrder.orderId }}</h2>
+              <p>
+                Current status: <strong>{{ selectedOrder.status }}</strong>
+              </p>
+            </div>
+            <span class="status-badge" [class.cancelled]="selectedOrder.status === 'CANCELLED'">
+              {{ selectedOrder.status }}
+            </span>
+          </div>
+
+          @if (selectedOrder.status === 'CANCELLED') {
+            <div class="cancelled-message">This order has been cancelled.</div>
+          } @else {
+            <div class="progress-tracker">
+              @for (step of steps; track step; let i = $index) {
+                <div class="progress-step" [class.completed]="isStepCompleted(step)">
+                  <div class="step-circle">
+                    @if (isStepCompleted(step)) {
+                      ✓
+                    } @else {
+                      {{ i + 1 }}
+                    }
+                  </div>
+                  <span class="step-label">{{ step }}</span>
+                </div>
+              }
+            </div>
+
+            <p class="tracking-note">
+              Tracking information is based on the latest order status available in TyreXpress.
+            </p>
+          }
+        </section>
+      }
+    }
+  </main>
+</div>

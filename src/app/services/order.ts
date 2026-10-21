@@ -71,6 +71,9 @@ export class OrderService {
     if (USE_DUMMY) return of(DUMMY_ORDERS).pipe(delay(300));
     return this.http.get<Order[]>(`${this.apiUrl}/getAll`);
   }
+  getOrdersByCustomer(customerId: string): Observable<Order[]> {
+    return this.http.get<Order[]>(`${this.apiUrl}/customer/${encodeURIComponent(customerId)}`);
+  }
 
   update(order: Order): Observable<Order> {
     return this.http.put<Order>(`${this.apiUrl}/update`, order);

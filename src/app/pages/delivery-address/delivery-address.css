@@ -1,0 +1,240 @@
+.address-page {
+  min-height: 100vh;
+  background: #f5f6f8;
+  font-family: Arial, sans-serif;
+  color: #171717;
+}
+
+.dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 7%;
+  background: #fff;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.logo {
+  font-size: 32px;
+  font-weight: 800;
+  color: #171717;
+  text-decoration: none;
+  letter-spacing: -1px;
+}
+
+.logo span {
+  color: #f97316;
+}
+
+.dashboard-header nav {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+}
+
+.dashboard-header nav > a {
+  color: #171717;
+  text-decoration: none;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.dashboard-header nav > a:hover {
+  color: #f97316;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+}
+
+.cart-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  color: #171717;
+  text-decoration: none;
+}
+
+.cart-count {
+  position: absolute;
+  top: -10px;
+  right: -12px;
+  background: #f97316;
+  color: white;
+  border-radius: 50%;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.dashboard-header button {
+  padding: 13px 27px;
+  background: #171717;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.dashboard-header button:hover {
+  background: #333;
+}
+
+.address-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 4%;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 25px;
+  color: #f97316;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.page-heading {
+  margin-bottom: 30px;
+}
+
+.page-heading h1 {
+  font-size: 36px;
+  margin: 0 0 12px;
+}
+
+.page-heading p {
+  font-size: 17px;
+  color: #666;
+  margin: 0;
+}
+
+.address-card {
+  background: #fff;
+  padding: 35px;
+  border: 1px solid #e5e7eb;
+  border-radius: 18px;
+}
+
+.address-card h2 {
+  font-size: 25px;
+  margin: 0 0 12px;
+}
+
+.section-description {
+  color: #666;
+  margin-bottom: 30px;
+}
+
+.form-group {
+  margin-bottom: 25px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 9px;
+  background: #fff;
+  color: #171717;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #f97316;
+  box-shadow: 0 0 0 3px #ffedd5;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+
+.form-actions {
+  margin-top: 30px;
+}
+
+.save-btn {
+  padding: 15px 30px;
+  background: #f97316;
+  color: #fff;
+  border: none;
+  border-radius: 9px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.save-btn:hover {
+  background: #ea580c;
+}
+
+.save-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.error-message {
+  color: #dc2626;
+  margin-bottom: 20px;
+}
+
+.success-message {
+  color: #15803d;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .dashboard-header {
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .dashboard-header nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+  }
+
+  .address-content {
+    padding: 25px 15px;
+  }
+
+  .page-heading h1 {
+    font-size: 28px;
+  }
+
+  .address-card {
+    padding: 22px 18px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
