@@ -1,0 +1,36 @@
+<div class="container">
+  <h2>My Orders</h2>
+
+  @if (loading) {
+    <p>Loading...</p>
+  } @else if (errorMessage) {
+    <p>{{ errorMessage }}</p>
+  } @else if (orders.length === 0) {
+    <p>You have no orders yet. <a routerLink="/products">Start shopping</a></p>
+  } @else {
+    <table>
+      <thead>
+        <tr>
+          <th>Order #</th>
+          <th>Date</th>
+          <th>Items</th>
+          <th>Total</th>
+          <th>Status</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (order of orders; track order.orderId) {
+          <tr>
+            <td>{{ order.orderId }}</td>
+            <td>{{ order.date | date: 'dd MMM yyyy' }}</td>
+            <td>{{ order.orderLines?.length || 0 }}</td>
+            <td>{{ order.totalAmount | currency: 'ZAR' : 'symbol-narrow' }}</td>
+            <td>{{ order.status }}</td>
+            <td><a [routerLink]="['/orders', order.orderId]">View</a></td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>

@@ -1,8 +1,8 @@
-.dashboard {
-  min-height: 100vh;
-  background: #f6f7f9;
+:host {
+  display: block;
   font-family: Arial, sans-serif;
   color: #202020;
+   min-height: 100vh;
 }
 .dashboard-header {
   display: flex;
@@ -118,6 +118,16 @@
   margin-top: 12px;
   color: #f58220;
   font-weight: 700;
+}
+.dashboard-card a {
+  display: inline-block;
+  margin-top: 12px;
+  color: #f58220;
+  font-weight: 700;
+  text-decoration: none;
+}
+.dashboard-card a:hover {
+  text-decoration: underline;
 }
 .recent-orders {
   background: #fff;
