@@ -2,7 +2,7 @@ import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
-import { Router, RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { AddressService } from '../../services/address';
 
@@ -46,8 +46,51 @@ export class Register {
   successMessage = '';
 
   async register(form: NgForm): Promise<void> {
-    if (form.invalid || this.isSubmitting) {
+    // 1. Prevent multiple submissions
+    if (this.isSubmitting) {
+      return;
+    }
+
+    // 2. Validate registration form
+
+    if (form.invalid) {
       form.control.markAllAsTouched();
+
+      const fieldLabels: Record<string, string> = {
+        phone: 'Phone number',
+        firstName: 'First name',
+        lastName: 'Last name',
+        email: 'Email address',
+        password: 'Password',
+        street: 'Street address',
+        city: 'City',
+        province: 'Province',
+        postalCode: 'Postal code',
+      };
+
+      const errors: string[] = [];
+
+      for (const [fieldName, label] of Object.entries(fieldLabels)) {
+        const control = form.controls[fieldName];
+
+        if (!control || !control.invalid) continue;
+
+        if (control.hasError('required')) {
+          errors.push(`${label} is required.`);
+        } else if (fieldName === 'phone' && control.hasError('pattern')) {
+          errors.push('Phone number must contain exactly 10 digits.');
+        } else if (fieldName === 'postalCode' && control.hasError('pattern')) {
+          errors.push('Postal code must contain exactly 4 digits.');
+        } else if (fieldName === 'email' && control.hasError('email')) {
+          errors.push('Please enter a valid email address.');
+        } else if (fieldName === 'password' && control.hasError('minlength')) {
+          errors.push('Password must be at least 8 characters.');
+        } else {
+          errors.push(`${label} is invalid.`);
+        }
+      }
+
+      this.errorMessage = errors.join('\n');
       return;
     }
 
@@ -58,7 +101,7 @@ export class Register {
     let createdUserId: number | null = null;
 
     try {
-      // 1. Create the User account
+      // 3. Create the User account
       const user = await firstValueFrom(
         this.http.post<CreatedUser>('http://localhost:8080/users/create', {
           email: this.form.email.trim(),
@@ -73,7 +116,7 @@ export class Register {
 
       createdUserId = user.userId;
 
-      // 2. Create the Address
+      // 4. Create the Address
       const address = await firstValueFrom(
         this.addressService.create({
           street: this.form.street.trim(),
@@ -87,7 +130,7 @@ export class Register {
         throw new Error('Address was created without a valid ID.');
       }
 
-      // 3. Create the Customer linked to both records
+      // 5. Create the Customer linked to User and Address
       const customer = await firstValueFrom(
         this.http.post<CreatedCustomer>('http://localhost:8080/customers/create', {
           firstName: this.form.firstName.trim(),
@@ -107,6 +150,7 @@ export class Register {
         throw new Error('Customer profile was not created correctly.');
       }
 
+      // 6. Registration successful
       this.successMessage = 'Account created successfully! Redirecting to login...';
 
       await this.router.navigate(['/login']);

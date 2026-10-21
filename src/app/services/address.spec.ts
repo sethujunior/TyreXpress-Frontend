@@ -1,13 +1,17 @@
 import { TestBed } from '@angular/core/testing';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { AddressService } from './address';
 
-import { Address } from './address';
-
-describe('Address', () => {
-  let service: Address;
+describe('AddressService', () => {
+  let service: AddressService;
 
   beforeEach(() => {
-    TestBed.configureTestingModule({});
-    service = TestBed.inject(Address);
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient(), provideHttpClientTesting()],
+    });
+
+    service = TestBed.inject(AddressService);
   });
 
   it('should be created', () => {

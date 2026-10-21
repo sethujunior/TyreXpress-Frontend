@@ -1,0 +1,276 @@
+.orders-page {
+  min-height: 100vh;
+  background: #f5f6f8;
+  font-family: Arial, sans-serif;
+  color: #171717;
+}
+
+.dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 7%;
+  background: #fff;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.logo {
+  font-size: 32px;
+  font-weight: 800;
+  color: #171717;
+  text-decoration: none;
+  letter-spacing: -1px;
+}
+
+.logo span {
+  color: #f97316;
+}
+
+.dashboard-header nav {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+}
+
+.dashboard-header nav > a {
+  color: #171717;
+  text-decoration: none;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.dashboard-header nav > a:hover {
+  color: #f97316;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+}
+
+.cart-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  color: #171717;
+  text-decoration: none;
+}
+
+.cart-count {
+  position: absolute;
+  top: -10px;
+  right: -12px;
+  background: #f97316;
+  color: white;
+  border-radius: 50%;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.dashboard-header button {
+  padding: 13px 27px;
+  background: #171717;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.dashboard-header button:hover {
+  background: #333;
+}
+
+.orders-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 40px 4%;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 25px;
+  color: #f97316;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.page-heading {
+  margin-bottom: 30px;
+}
+
+.page-heading h1 {
+  font-size: 36px;
+  margin: 0 0 12px;
+}
+
+.page-heading p {
+  font-size: 17px;
+  color: #666;
+  margin: 0;
+}
+
+.orders-card {
+  background: #fff;
+  padding: 35px;
+  border: 1px solid #e5e7eb;
+  border-radius: 18px;
+}
+
+.card-heading {
+  margin-bottom: 30px;
+}
+
+.card-heading h2 {
+  margin: 0;
+  font-size: 25px;
+}
+
+.orders-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.orders-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.orders-table thead {
+  background: #f5f6f8;
+}
+
+.orders-table th,
+.orders-table td {
+  padding: 20px;
+  border-bottom: 1px solid #eee;
+  font-size: 16px;
+}
+
+.orders-table th {
+  font-weight: 700;
+}
+
+.order-id {
+  font-weight: 700;
+}
+
+.order-status {
+  display: inline-block;
+  padding: 8px 15px;
+  border-radius: 30px;
+  background: #f3f4f6;
+  color: #374151;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.status-pending {
+  background: #fff0e8;
+  color: #e85d32;
+}
+
+.status-processing {
+  background: #e8f0ff;
+  color: #2563eb;
+}
+
+.status-shipped {
+  background: #f3e8ff;
+  color: #7c3aed;
+}
+
+.status-delivered {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.status-cancelled {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.state-message,
+.error-message {
+  padding: 20px 0;
+  font-size: 16px;
+}
+
+.error-message {
+  color: #dc2626;
+}
+
+.empty-orders {
+  text-align: center;
+  padding: 55px 20px;
+}
+
+.empty-orders h3 {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.empty-orders p {
+  color: #666;
+  margin-bottom: 25px;
+}
+
+.shop-btn {
+  display: inline-block;
+  padding: 13px 24px;
+  background: #f97316;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+.shop-btn:hover {
+  background: #ea580c;
+}
+
+@media (max-width: 768px) {
+  .dashboard-header {
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .dashboard-header nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+  }
+
+  .orders-content {
+    padding: 25px 15px;
+  }
+
+  .page-heading h1 {
+    font-size: 28px;
+  }
+
+  .orders-card {
+    padding: 20px 15px;
+  }
+
+  .orders-table th,
+  .orders-table td {
+    padding: 14px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+}

@@ -1,0 +1,159 @@
+<div class="profile-page">
+  <header class="dashboard-header">
+    <a routerLink="/" class="logo">Tyre<span>Xpress</span></a>
+
+    <nav>
+      <a routerLink="/">Home</a>
+      <a routerLink="/products">Shop Products</a>
+
+      <div class="nav-actions">
+        <a
+          routerLink="/cart"
+          class="cart-link"
+          [attr.aria-label]="'Shopping cart, ' + cartCount() + ' items'"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="21"
+            height="21"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+
+          @if (cartCount() > 0) {
+            <span class="cart-count">{{ cartCount() }}</span>
+          }
+        </a>
+      </div>
+
+      <button type="button" (click)="logout()">Logout</button>
+    </nav>
+  </header>
+
+  <main class="profile-content">
+    <a routerLink="/customer-dashboard" class="back-link"> ← Back to Dashboard </a>
+
+    <section class="page-heading">
+      <h1>My Profile</h1>
+      <p>View and manage your personal information.</p>
+    </section>
+
+    @if (loading) {
+      <section class="profile-card">
+        <p>Loading your profile...</p>
+      </section>
+    } @else if (!customer) {
+      <section class="profile-card">
+        <p class="error-message">
+          {{ errorMessage || 'Customer profile not found.' }}
+        </p>
+      </section>
+    } @else {
+      <section class="profile-card">
+        <div class="profile-header">
+          <div class="avatar">
+            {{ customer.firstName.charAt(0) }}{{ customer.lastName.charAt(0) }}
+          </div>
+
+          <div>
+            <h2>{{ customer.firstName }} {{ customer.lastName }}</h2>
+            <p>TyreXpress Customer</p>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <h3>Personal Information</h3>
+          <p>Manage your personal account details.</p>
+        </div>
+
+        @if (successMessage) {
+          <p class="success-message">{{ successMessage }}</p>
+        }
+
+        @if (errorMessage) {
+          <p class="error-message">{{ errorMessage }}</p>
+        }
+
+        @if (editing && editForm) {
+          <form #profileForm="ngForm" (ngSubmit)="saveProfile()">
+            <div class="profile-grid">
+              <div class="info-group">
+                <label for="firstName">First Name</label>
+                <input id="firstName" name="firstName" [(ngModel)]="editForm.firstName" required />
+              </div>
+
+              <div class="info-group">
+                <label for="lastName">Last Name</label>
+                <input id="lastName" name="lastName" [(ngModel)]="editForm.lastName" required />
+              </div>
+
+              <div class="info-group">
+                <label for="email">Email Address</label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  [(ngModel)]="editForm.email"
+                  required
+                  email
+                />
+              </div>
+
+              <div class="info-group">
+                <label for="phone">Phone Number</label>
+                <input id="phone" name="phone" type="tel" [(ngModel)]="editForm.phone" required />
+              </div>
+            </div>
+
+            <div class="profile-actions">
+              <button type="submit" class="edit-btn" [disabled]="saving || profileForm.invalid">
+                {{ saving ? 'Saving...' : 'Save Changes' }}
+              </button>
+
+              <button type="button" class="cancel-btn" (click)="cancelEdit()" [disabled]="saving">
+                Cancel
+              </button>
+            </div>
+          </form>
+        } @else {
+          <div class="profile-grid">
+            <div class="info-group">
+              <label>First Name</label>
+              <div class="info-value">{{ customer.firstName }}</div>
+            </div>
+
+            <div class="info-group">
+              <label>Last Name</label>
+              <div class="info-value">{{ customer.lastName }}</div>
+            </div>
+
+            <div class="info-group">
+              <label>Email Address</label>
+              <div class="info-value">{{ customer.email }}</div>
+            </div>
+
+            <div class="info-group">
+              <label>Phone Number</label>
+              <div class="info-value">{{ customer.phone }}</div>
+            </div>
+          </div>
+
+          <div class="profile-actions">
+            <button type="button" class="edit-btn" (click)="editProfile()">Edit Profile</button>
+
+            <a routerLink="/delivery-address" class="address-btn"> Manage Delivery Address → </a>
+          </div>
+        }
+      </section>
+    }
+  </main>
+</div>

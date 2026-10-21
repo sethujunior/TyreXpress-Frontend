@@ -9,6 +9,12 @@ import { Checkout } from './pages/checkout/checkout';
 import { PaymentComponent } from './pages/payment/payment';
 import { CustomerDashboard } from './pages/customer-dashboard/customer-dashboard';
 
+// Customer Dashboard pages
+import { MyOrders } from './pages/my-orders/my-orders';
+import { TrackOrders } from './pages/track-orders/track-orders';
+import { MyProfile } from './pages/my-profile/my-profile';
+import { DeliveryAddress } from './pages/delivery-address/delivery-address';
+
 export const routes: Routes = [
   {
     path: '',
@@ -26,7 +32,6 @@ export const routes: Routes = [
     path: 'products',
     component: Products,
   },
-
   {
     path: 'tyres',
     component: Products,
@@ -37,7 +42,6 @@ export const routes: Routes = [
     component: Products,
     data: { category: 'RIM' },
   },
-
   {
     path: 'products/:id',
     component: ProductDetails,
@@ -58,6 +62,25 @@ export const routes: Routes = [
     path: 'customer-dashboard',
     component: CustomerDashboard,
   },
+
+  // Customer Dashboard features
+  {
+    path: 'my-orders',
+    component: MyOrders,
+  },
+  {
+    path: 'track-orders',
+    component: TrackOrders,
+  },
+  {
+    path: 'my-profile',
+    component: MyProfile,
+  },
+  {
+    path: 'delivery-address',
+    component: DeliveryAddress,
+  },
+
   {
     path: '**',
     redirectTo: '',

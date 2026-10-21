@@ -170,6 +170,17 @@
   font-size: 12px;
   font-weight: 700;
 }
+.card-action {
+  display: inline-block;
+  margin-top: 12px;
+  color: #f97316;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.card-action:hover {
+  text-decoration: underline;
+}
 @media (max-width: 700px) {
   .orders-table th,
   .orders-table td {

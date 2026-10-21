@@ -39,6 +39,9 @@ export class OrderService {
   getAll(): Observable<Order[]> {
     return this.http.get<Order[]>(`${this.apiUrl}/getAll`);
   }
+  getOrdersByCustomer(customerId: string): Observable<Order[]> {
+    return this.http.get<Order[]>(`${this.apiUrl}/customer/${encodeURIComponent(customerId)}`);
+  }
 
   update(order: Order): Observable<Order> {
     return this.http.put<Order>(`${this.apiUrl}/update`, order);
