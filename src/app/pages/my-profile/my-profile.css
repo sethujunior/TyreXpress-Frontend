@@ -23,7 +23,7 @@
 }
 
 .logo span {
-  color: #f97316;
+  color: var(--brand-accent);
 }
 
 .dashboard-header nav {
@@ -40,7 +40,7 @@
 }
 
 .dashboard-header nav > a:hover {
-  color: #f97316;
+  color: var(--brand-accent);
 }
 
 .nav-actions {
@@ -61,7 +61,7 @@
   position: absolute;
   top: -10px;
   right: -12px;
-  background: #f97316;
+  background: var(--brand-accent);
   color: white;
   border-radius: 50%;
   min-width: 18px;
@@ -97,7 +97,7 @@
 .back-link {
   display: inline-block;
   margin-bottom: 25px;
-  color: #f97316;
+  color: var(--brand-accent);
   font-size: 16px;
   font-weight: 600;
   text-decoration: none;
@@ -142,7 +142,7 @@
   height: 75px;
   border-radius: 50%;
   background: #fff0e8;
-  color: #f97316;
+  color: var(--brand-accent);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -206,7 +206,7 @@
 .address-btn {
   display: inline-block;
   padding: 14px 24px;
-  background: #f97316;
+  background: var(--brand-accent);
   color: white;
   text-decoration: none;
   border-radius: 8px;
@@ -214,7 +214,7 @@
 }
 
 .address-btn:hover {
-  background: #ea580c;
+  background: var(--brand-accent);
 }
 
 .error-message {
@@ -234,7 +234,7 @@
 
 .info-group input:focus {
   outline: none;
-  border-color: #f97316;
+  border-color: var(--brand-accent);
 }
 
 .profile-actions {
@@ -246,7 +246,7 @@
 
 .edit-btn {
   padding: 14px 24px;
-  background: #f97316;
+  background: var(--brand-accent);
   color: #fff;
   border: none;
   border-radius: 8px;
@@ -256,7 +256,7 @@
 }
 
 .edit-btn:hover {
-  background: #ea580c;
+  background: var(--brand-accent);
 }
 
 .cancel-btn {

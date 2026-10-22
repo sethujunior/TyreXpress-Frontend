@@ -1,13 +1,14 @@
-import { NgOptimizedImage } from '@angular/common';
-import { Component, ChangeDetectorRef, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ChangeDetectorRef, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { PRODUCTS, RIMS, TYRES } from '../product-catalog';
 import { CartService } from '../../services/cart';
+import { ProductCard } from '../../shared/product-card/product-card';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [NgOptimizedImage, RouterLink],
+  imports: [ProductCard, RouterLink],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './home.html',
   styleUrl: './home.css',
 })
@@ -70,4 +71,5 @@ export class Home {
     this.cartService.addToCart(product);
     this.addedProductId = product.id;
   }
+
 }

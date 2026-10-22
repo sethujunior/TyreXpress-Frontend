@@ -1,0 +1,36 @@
+<article class="product-card">
+  <a class="product-card-link" [routerLink]="['/products', product().id]">
+    <div class="product-image">
+      <img
+        [ngSrc]="product().image"
+        [alt]="product().name"
+        [width]="product().imageWidth"
+        [height]="product().imageHeight"
+        [priority]="
+          product().id === 'bridgestone-potenza-sport' ||
+          product().id === 'bbs-ci-r-matte-black' ||
+          product().id === 'machined-black-alloy-rim'
+        "
+        (error)="onImageError($event)"
+      />
+      <span class="type-badge">{{ product().category }}</span>
+    </div>
+    <div class="product-info">
+      <span class="brand">{{ product().brand }}</span>
+      <h3>{{ product().name }}</h3>
+      <p class="size">Size: {{ product().size }}</p>
+      <span class="stock">{{ product().stock }}</span>
+      <strong class="price">{{ product().price }}</strong>
+      <span class="details-slot">
+        @if (showDetails()) {
+          <span class="view-details">View Details</span>
+        }
+      </span>
+    </div>
+  </a>
+  <div class="product-action">
+    <button type="button" class="add-cart" (click)="addToCart.emit(product())">
+      {{ added() ? '✓ Added to Cart' : 'Add to Cart' }}
+    </button>
+  </div>
+</article>

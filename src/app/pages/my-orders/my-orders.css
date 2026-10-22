@@ -23,7 +23,7 @@
 }
 
 .logo span {
-  color: #f97316;
+  color: var(--brand-accent);
 }
 
 .dashboard-header nav {
@@ -40,7 +40,7 @@
 }
 
 .dashboard-header nav > a:hover {
-  color: #f97316;
+  color: var(--brand-accent);
 }
 
 .nav-actions {
@@ -61,7 +61,7 @@
   position: absolute;
   top: -10px;
   right: -12px;
-  background: #f97316;
+  background: var(--brand-accent);
   color: white;
   border-radius: 50%;
   min-width: 18px;
@@ -97,7 +97,7 @@
 .back-link {
   display: inline-block;
   margin-bottom: 25px;
-  color: #f97316;
+  color: var(--brand-accent);
   font-size: 16px;
   font-weight: 600;
   text-decoration: none;
@@ -180,7 +180,7 @@
 
 .status-pending {
   background: #fff0e8;
-  color: #e85d32;
+  color: var(--brand-accent);
 }
 
 .status-processing {
@@ -231,7 +231,7 @@
 .shop-btn {
   display: inline-block;
   padding: 13px 24px;
-  background: #f97316;
+  background: var(--brand-accent);
   color: #fff;
   text-decoration: none;
   border-radius: 8px;
@@ -239,7 +239,7 @@
 }
 
 .shop-btn:hover {
-  background: #ea580c;
+  background: var(--brand-accent);
 }
 
 @media (max-width: 768px) {

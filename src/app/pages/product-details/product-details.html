@@ -1,37 +1,121 @@
-<main class="detail-page">
-  <a class="detail-back" [routerLink]="product()?.category === 'RIM' ? '/rims' : '/tyres'">
-    ← Back to {{ product()?.category === 'RIM' ? 'rims' : 'tyres' }}
-  </a>
+<nav class="detail-navbar" aria-label="Main navigation">
+  <a class="detail-logo" routerLink="/">Tyre<span>Xpress</span></a>
+  <div class="detail-nav-links">
+    <a routerLink="/">Home</a>
+    <a routerLink="/products">Products</a>
+    <a routerLink="/tyres">Tyres</a>
+    <a routerLink="/rims">Rims</a>
+  </div>
+  <a class="detail-cart-link" routerLink="/cart">Cart</a>
+</nav>
 
+<main class="detail-page">
   @if (product(); as selectedProduct) {
+    <a class="detail-back" [routerLink]="selectedProduct.category === 'RIM' ? '/rims' : '/tyres'">
+      ← Back to {{ selectedProduct.category === 'RIM' ? 'rims' : 'tyres' }}
+    </a>
+
     <article class="detail-product">
-      <div class="detail-image">
-        <img
-          [ngSrc]="selectedProduct.image"
-          [alt]="selectedProduct.name"
-          [width]="selectedProduct.imageWidth"
-          [height]="selectedProduct.imageHeight"
-          priority
-        />
-        <span class="detail-badge">{{ selectedProduct.category }}</span>
+      <div class="detail-media-column">
+        <div class="detail-image">
+          <img
+            [ngSrc]="selectedProduct.image"
+            [alt]="selectedProduct.name"
+            [width]="selectedProduct.imageWidth"
+            [height]="selectedProduct.imageHeight"
+            priority
+            (error)="onImageError($event)"
+          />
+        </div>
+
+        <aside class="fitment-info">
+          <span class="fitment-icon" aria-hidden="true">✓</span>
+          <div>
+            <h2>Need fitment advice?</h2>
+            <p>Contact our team to confirm the right fit for your vehicle.</p>
+            <a [href]="enquiryHref(selectedProduct.name)">Learn More →</a>
+          </div>
+        </aside>
       </div>
 
-      <div class="detail-info">
+      <section class="detail-info" aria-labelledby="product-title">
         <span class="detail-brand">{{ selectedProduct.brand }}</span>
-        <h1>{{ selectedProduct.name }}</h1>
-        <p class="detail-size">Size: {{ selectedProduct.size }}</p>
-        <p class="detail-stock">{{ selectedProduct.stock }}</p>
-        <p class="detail-price">{{ selectedProduct.price }}</p>
+        <h1 id="product-title">{{ selectedProduct.name }}</h1>
+        <p class="detail-size">{{ selectedProduct.size }}</p>
+
+        <div class="detail-price-row">
+          <div class="detail-price-banner">
+            <span>PER ITEM</span>
+            @if (unitPriceParts(); as parts) {
+              <strong>R{{ parts.rands }}<sup>{{ parts.cents }}</sup></strong>
+            } @else {
+              <strong class="price-unavailable">Price not supplied</strong>
+            }
+          </div>
+
+          <div class="quantity-panel">
+            <span class="quantity-label">QUANTITY</span>
+            <div class="quantity-control" aria-label="Choose quantity">
+              <button
+                type="button"
+                aria-label="Decrease quantity"
+                [disabled]="quantity() <= 1"
+                (click)="changeQuantity(-1)"
+              >
+                −
+              </button>
+              <output aria-live="polite">{{ quantity() }}</output>
+              <button
+                type="button"
+                aria-label="Increase quantity"
+                (click)="changeQuantity(1)"
+              >
+                +
+              </button>
+            </div>
+            @if (totalPriceParts(); as total) {
+              <span class="quantity-total">
+                Total: R{{ total.rands }}<sup>{{ total.cents }}</sup>
+              </span>
+            }
+          </div>
+        </div>
+
+        <section class="detail-features" aria-labelledby="key-features-title">
+          <h2 id="key-features-title">KEY FEATURES</h2>
+          @if (selectedProduct.keyFeatures.length > 0) {
+            <ul>
+              @for (feature of selectedProduct.keyFeatures; track feature) {
+                <li>{{ feature }}</li>
+              }
+            </ul>
+          } @else {
+            <p class="missing-value">Key features not supplied.</p>
+          }
+        </section>
+
+        <div class="detail-notes">
+          <p><strong>Please Note:</strong> Online prices may differ from in-store prices.</p>
+          <p><strong>Please Note:</strong> Images may differ from the actual product.</p>
+        </div>
 
         <div class="detail-actions">
-          <button type="button" class="detail-add-cart" (click)="addToCart()">
-            {{ addedToCart ? '✓ Added to Cart' : 'Add to Cart' }}
-          </button>
-
-          <a routerLink="/cart" class="detail-view-cart"> View Cart → </a>
+          @if (unitPrice() !== null) {
+            <button type="button" class="detail-add-cart" (click)="addToCart()">
+              {{ addedToCart() ? '✓ Added to Cart' : 'Add to Cart' }}
+            </button>
+          } @else {
+            <a class="detail-add-cart" [href]="enquiryHref(selectedProduct.name)">Enquire</a>
+          }
+          <a routerLink="/cart" class="detail-view-cart">View Cart →</a>
         </div>
-      </div>
+      </section>
     </article>
+
+    <section class="detail-description" aria-labelledby="description-title">
+      <h2 id="description-title">DESCRIPTION</h2>
+      <p>{{ selectedProduct.description }}</p>
+    </section>
   } @else {
     <p class="detail-missing">Product not found.</p>
   }
