@@ -36,7 +36,7 @@
 }
 
 .logo-text span {
-  color: #e85f35;
+  color: var(--brand-accent);
 }
 
 .nav-links {
@@ -53,7 +53,7 @@
 }
 
 .nav-links a:hover {
-  color: #e85f35;
+  color: var(--brand-accent);
 }
 
 .nav-actions {
@@ -73,14 +73,14 @@
 
 .login-btn {
   color: #fff;
-  background: #e85f35;
-  border: 1px solid #e85f35;
+  background: var(--brand-accent);
+  border: 1px solid var(--brand-accent);
 }
 
 .register-btn {
   color: #fff;
-  background: #e85f35;
-  border: 1px solid #e85f35;
+  background: var(--brand-accent);
+  border: 1px solid var(--brand-accent);
 }
 .login-btn:hover {
  background: black;
@@ -155,7 +155,7 @@
 }
 
 .form-group input:focus {
-  border-color: #e85f35;
+  border-color: var(--brand-accent);
   box-shadow: 0 0 0 2px rgba(232, 95, 53, 0.1);
 }
 
@@ -189,7 +189,7 @@
   width: 17px;
   height: 17px;
   margin-top: 1px;
-  accent-color: #e85f35;
+  accent-color: var(--brand-accent);
 }
 
 .submit-btn {
@@ -197,7 +197,7 @@
   height: 47px;
   border: none;
   border-radius: 7px;
-  background: #e85f35;
+  background: var(--brand-accent);
   color: #fff;
   font-size: 15px;
   font-weight: 600;
@@ -216,7 +216,7 @@
 }
 
 .switch-page a {
-  color: #e85f35;
+  color: var(--brand-accent);
   text-decoration: none;
 }
 
@@ -273,7 +273,7 @@
 }
 
 .footer-column > a:hover {
-  color: #e85f35;
+  color: var(--brand-accent);
 }
 
 .socials {

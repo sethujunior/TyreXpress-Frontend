@@ -61,13 +61,13 @@
   padding: 8px;
 }
 .cart-link:hover {
-  color: #e85d32;
+  color: var(--brand-accent);
 }
 .cart-count {
   position: absolute;
   top: -5px;
   right: -7px;
-  background: #e85d32;
+  background: var(--brand-accent);
   color: #fff;
   border-radius: 50%;
   min-width: 17px;
@@ -175,7 +175,7 @@
   display: inline-block;
   padding: 7px 13px;
   background: #fff1eb;
-  color: #e85d32;
+  color: var(--brand-accent);
   border-radius: 20px;
   font-size: 12px;
   font-weight: 700;
@@ -183,7 +183,7 @@
 .card-action {
   display: inline-block;
   margin-top: 12px;
-  color: #f97316;
+  color: var(--brand-accent);
   font-weight: 700;
   text-decoration: none;
 }

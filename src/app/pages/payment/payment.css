@@ -20,7 +20,7 @@
   letter-spacing: 1px;
 }
 .brand span {
-  color: #f97316;
+  color: var(--brand-accent);
 }
 .back-link {
   color: #555;
@@ -28,7 +28,7 @@
   font-size: 14px;
 }
 .back-link:hover {
-  color: #f97316;
+  color: var(--brand-accent);
 }
 .payment-container {
   max-width: 1200px;
@@ -39,7 +39,7 @@
   margin-bottom: 30px;
 }
 .eyebrow {
-  color: #f97316;
+  color: var(--brand-accent);
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 2px;
@@ -100,15 +100,15 @@
   transition: 0.2s;
 }
 .payment-option:hover {
-  border-color: #f97316;
+  border-color: var(--brand-accent);
   background: #fff8f2;
 }
 .payment-option:has(input:checked) {
-  border-color: #f97316;
+  border-color: var(--brand-accent);
   background: #fff7ed;
 }
 .payment-option input {
-  accent-color: #f97316;
+  accent-color: var(--brand-accent);
   width: 18px;
   height: 18px;
 }
@@ -165,7 +165,7 @@
   padding: 15px;
   border: none;
   border-radius: 8px;
-  background: #f97316;
+  background: var(--brand-accent);
   color: #fff;
   font-weight: 700;
   font-size: 15px;
@@ -173,7 +173,7 @@
   margin-top: 25px;
 }
 .primary-btn:hover {
-  background: #ea580c;
+  background: var(--brand-accent);
 }
 .secure-note {
   text-align: center;

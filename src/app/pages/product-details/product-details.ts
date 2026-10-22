@@ -1,13 +1,19 @@
 import { NgOptimizedImage } from '@angular/common';
-import { Component, computed, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { PRODUCTS } from '../product-catalog';
 import { CartService } from '../../services/cart';
 
+interface PriceParts {
+  rands: string;
+  cents: string;
+}
+
 @Component({
   selector: 'app-product-details',
   imports: [NgOptimizedImage, RouterLink],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './product-details.html',
   styleUrl: './product-details.css',
 })
@@ -23,7 +29,17 @@ export class ProductDetails {
     PRODUCTS.find((item) => item.id === this.routeParams().get('id')),
   );
 
-  addedToCart = false;
+  readonly quantity = signal(1);
+  readonly addedToCart = signal(false);
+  readonly unitPrice = computed(() => {
+    const selectedProduct = this.product();
+    return selectedProduct ? this.cartService.getPrice(selectedProduct) : null;
+  });
+  readonly unitPriceParts = computed(() => this.splitPrice(this.unitPrice()));
+  readonly totalPriceParts = computed(() => {
+    const price = this.unitPrice();
+    return price === null ? null : this.splitPrice(price * this.quantity());
+  });
 
   addToCart(): void {
     const selectedProduct = this.product();
@@ -35,7 +51,34 @@ export class ProductDetails {
       return;
     }
 
-    this.cartService.addToCart(selectedProduct);
-    this.addedToCart = true;
+    this.cartService.addToCart(selectedProduct, this.quantity());
+    this.addedToCart.set(true);
+  }
+
+  changeQuantity(change: number): void {
+    this.quantity.update((quantity) => Math.max(1, quantity + change));
+    this.addedToCart.set(false);
+  }
+
+  onImageError(event: Event): void {
+    const image = event.currentTarget;
+    if (image instanceof HTMLImageElement) {
+      image.src = '/assets/images/product-placeholder.svg';
+    }
+  }
+
+  enquiryHref(productName: string): string {
+    const subject = encodeURIComponent(`Product enquiry: ${productName}`);
+    return `mailto:sales@tyrexpress.co.za?subject=${subject}`;
+  }
+
+  private splitPrice(amount: number | null): PriceParts | null {
+    if (amount === null) return null;
+
+    const centsValue = Math.round(amount * 100);
+    return {
+      rands: new Intl.NumberFormat('en-ZA').format(Math.floor(centsValue / 100)),
+      cents: (centsValue % 100).toString().padStart(2, '0'),
+    };
   }
 }

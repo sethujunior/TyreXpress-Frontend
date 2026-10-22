@@ -23,7 +23,7 @@
 }
 
 .logo span {
-  color: #f97316;
+  color: var(--brand-accent);
 }
 
 .dashboard-header nav {
@@ -40,7 +40,7 @@
 }
 
 .dashboard-header nav > a:hover {
-  color: #f97316;
+  color: var(--brand-accent);
 }
 
 .nav-actions {
@@ -61,7 +61,7 @@
   position: absolute;
   top: -10px;
   right: -12px;
-  background: #f97316;
+  background: var(--brand-accent);
   color: white;
   border-radius: 50%;
   min-width: 18px;
@@ -97,7 +97,7 @@
 .back-link {
   display: inline-block;
   margin-bottom: 25px;
-  color: #f97316;
+  color: var(--brand-accent);
   font-size: 16px;
   font-weight: 600;
   text-decoration: none;
@@ -159,11 +159,11 @@
 }
 
 .order-option:hover {
-  border-color: #f97316;
+  border-color: var(--brand-accent);
 }
 
 .order-option.selected {
-  border: 2px solid #f97316;
+  border: 2px solid var(--brand-accent);
   background: #fff7ed;
 }
 
@@ -188,7 +188,7 @@
 }
 
 .status-text {
-  color: #f97316;
+  color: var(--brand-accent);
   font-weight: 600;
   font-size: 13px;
 }
@@ -208,7 +208,7 @@
 .status-badge {
   padding: 9px 17px;
   background: #fff0e8;
-  color: #e85d32;
+  color: var(--brand-accent);
   border-radius: 25px;
   font-size: 13px;
   font-weight: 700;
@@ -260,7 +260,7 @@
 }
 
 .progress-step.completed .step-circle {
-  background: #f97316;
+  background: var(--brand-accent);
   color: #fff;
 }
 
@@ -272,7 +272,7 @@
 }
 
 .progress-step.completed .step-label {
-  color: #f97316;
+  color: var(--brand-accent);
 }
 
 .tracking-note {
@@ -303,7 +303,7 @@
 .shop-btn {
   display: inline-block;
   padding: 13px 24px;
-  background: #f97316;
+  background: var(--brand-accent);
   color: #fff;
   text-decoration: none;
   border-radius: 8px;

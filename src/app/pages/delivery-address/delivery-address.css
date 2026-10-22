@@ -23,7 +23,7 @@
 }
 
 .logo span {
-  color: #f97316;
+  color: var(--brand-accent);
 }
 
 .dashboard-header nav {
@@ -40,7 +40,7 @@
 }
 
 .dashboard-header nav > a:hover {
-  color: #f97316;
+  color: var(--brand-accent);
 }
 
 .nav-actions {
@@ -61,7 +61,7 @@
   position: absolute;
   top: -10px;
   right: -12px;
-  background: #f97316;
+  background: var(--brand-accent);
   color: white;
   border-radius: 50%;
   min-width: 18px;
@@ -97,7 +97,7 @@
 .back-link {
   display: inline-block;
   margin-bottom: 25px;
-  color: #f97316;
+  color: var(--brand-accent);
   font-size: 16px;
   font-weight: 600;
   text-decoration: none;
@@ -163,7 +163,7 @@
 
 .form-group input:focus {
   outline: none;
-  border-color: #f97316;
+  border-color: var(--brand-accent);
   box-shadow: 0 0 0 3px #ffedd5;
 }
 
@@ -179,7 +179,7 @@
 
 .save-btn {
   padding: 15px 30px;
-  background: #f97316;
+  background: var(--brand-accent);
   color: #fff;
   border: none;
   border-radius: 9px;
@@ -189,7 +189,7 @@
 }
 
 .save-btn:hover {
-  background: #ea580c;
+  background: var(--brand-accent);
 }
 
 .save-btn:disabled {

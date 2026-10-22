@@ -1,30 +1,46 @@
-import { NgOptimizedImage } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ProductCategory, PRODUCTS } from '../product-catalog';
 import { CartService } from '../../services/cart';
+import { ProductCard } from '../../shared/product-card/product-card';
 
 @Component({
   selector: 'app-products',
-  imports: [NgOptimizedImage, RouterLink],
+  imports: [ProductCard, RouterLink],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './products.html',
   styleUrl: './products.css',
 })
 export class Products {
   private readonly cartService = inject(CartService);
   private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
 
   readonly cartCount = this.cartService.itemCount;
 
-  readonly category = inject(ActivatedRoute).snapshot.data['category'] as
-    ProductCategory | undefined;
+  private readonly routeData = toSignal(this.route.data, {
+    initialValue: this.route.snapshot.data,
+  });
+  private readonly queryParams = toSignal(this.route.queryParamMap, {
+    initialValue: this.route.snapshot.queryParamMap,
+  });
 
-  readonly heading =
-    this.category === 'RIM' ? 'Rims' : this.category === 'TYRE' ? 'Tyres' : 'Products';
+  readonly category = computed<ProductCategory | undefined>(() => {
+    const routeCategory = this.routeData()['category'];
+    if (routeCategory === 'RIM' || routeCategory === 'TYRE') return routeCategory;
 
-  readonly products = this.category
-    ? PRODUCTS.filter((product) => product.category === this.category)
-    : PRODUCTS;
+    const queryCategory = this.queryParams().get('category');
+    return queryCategory === 'RIM' || queryCategory === 'TYRE' ? queryCategory : undefined;
+  });
+  readonly heading = computed(() =>
+    this.category() === 'RIM' ? 'Rims' : this.category() === 'TYRE' ? 'Tyres' : 'Products',
+  );
+  readonly products = computed(() =>
+    this.category()
+      ? PRODUCTS.filter((product) => product.category === this.category())
+      : PRODUCTS,
+  );
 
   addedProductId: string | null = null;
 
@@ -75,4 +91,11 @@ export class Products {
     this.cartService.addToCart(product);
     this.addedProductId = product.id;
   }
+
+  setFilter(category: ProductCategory | 'ALL'): void {
+    this.router.navigate(['/products'], {
+      queryParams: category === 'ALL' ? {} : { category },
+    });
+  }
+
 }

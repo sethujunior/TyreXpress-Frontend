@@ -24,7 +24,7 @@
   letter-spacing: -1px;
 }
 .brand span {
-  color: #f47721;
+  color: var(--brand-accent);
 }
 .back-link {
   color: #eee;
@@ -32,7 +32,7 @@
   font-size: 14px;
 }
 .back-link:hover {
-  color: #f47721;
+  color: var(--brand-accent);
 }
 .cart-container {
   max-width: 1200px;
@@ -43,7 +43,7 @@
   margin-bottom: 35px;
 }
 .eyebrow {
-  color: #f47721;
+  color: var(--brand-accent);
   font-weight: 800;
   font-size: 12px;
   letter-spacing: 2px;
@@ -84,7 +84,7 @@
 .remove-btn {
   background: none;
   border: none;
-  color: #c43b30;
+  color: var(--brand-accent);
   cursor: pointer;
   font-weight: 600;
 }
@@ -118,7 +118,7 @@
   min-width: 0;
 }
 .category {
-  color: #f47721;
+  color: var(--brand-accent);
   font-size: 11px;
   font-weight: 800;
 }
@@ -196,7 +196,7 @@
 }
 .primary-btn {
   display: block;
-  background: #f47721;
+  background: var(--brand-accent);
   color: white;
   text-align: center;
   padding: 16px;
