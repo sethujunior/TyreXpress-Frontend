@@ -49,7 +49,7 @@
   color: white;
   text-decoration: none;
   font-size: 13px;
-  font-weight: 500;
+  font-weight: bold;
 }
 
 .nav-links a:hover {
@@ -83,7 +83,7 @@
   border: 1px solid var(--brand-accent);
 }
 .login-btn:hover {
- background: black;
+  background: black;
 }
 
 .register-btn:hover {
@@ -224,7 +224,6 @@
   text-decoration: underline;
 }
 
-
 /* FOOTER */
 
 .footer {
@@ -321,11 +320,9 @@
   color: #555;
 }
 
-
 /* RESPONSIVE */
 
 @media (max-width: 800px) {
-
   .navbar-container {
     height: auto;
     min-height: 68px;
@@ -357,9 +354,7 @@
   }
 }
 
-
 @media (max-width: 520px) {
-
   .auth-page {
     padding: 25px 15px;
   }

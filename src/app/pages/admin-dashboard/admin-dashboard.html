@@ -1,0 +1,433 @@
+<div class="admin-dashboard">
+  <header class="dashboard-header">
+    <a routerLink="/admin-dashboard" class="logo"> Tyre<span>Xpress</span> </a>
+    <nav>
+      <button type="button" (click)="logout()">Logout</button>
+    </nav>
+  </header>
+
+  <main class="dashboard-content">
+    <section class="dashboard-intro">
+      <h1>Admin dashboard</h1>
+      <p>Store performance, inventory and customer activity.</p>
+    </section>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <p>Total customers</p>
+        <h2>{{ loadingCustomers || customersError ? '—' : customers.length }}</h2>
+      </div>
+      <div class="stat-card">
+        <p>Products listed</p>
+        <h2>{{ loadingProducts ? '—' : products.length }}</h2>
+      </div>
+      <div class="stat-card">
+        <p>Orders</p>
+        <h2>{{ loadingOrders ? '—' : ordersError ? '—' : orders.length }}</h2>
+      </div>
+      <div class="stat-card">
+        <p>Revenue</p>
+        <h2>
+          {{ loadingRevenue || revenueError ? 'R —' : 'R ' + totalRevenue.toFixed(2) }}
+        </h2>
+      </div>
+    </section>
+
+    <section class="management-section">
+      <div class="dashboard-tabs">
+        <button
+          type="button"
+          [class.active]="activeTab === 'products'"
+          (click)="selectTab('products')"
+        >
+          Products
+        </button>
+        <button type="button" [class.active]="activeTab === 'orders'" (click)="selectTab('orders')">
+          Orders
+        </button>
+        <button
+          type="button"
+          [class.active]="activeTab === 'customers'"
+          (click)="selectTab('customers')"
+        >
+          Customers
+        </button>
+      </div>
+
+      <div class="management-panel">
+        @if (activeTab === 'products') {
+          <div class="panel-header">
+            <h2>Product inventory</h2>
+            <button type="button" class="add-button" (click)="openAddProduct()">
+              + Add product
+            </button>
+          </div>
+
+          @if (showAddProduct) {
+            <form class="product-form" (ngSubmit)="saveProduct()">
+              <h3>Add new product</h3>
+
+              <div class="form-grid">
+                <label>
+                  Category
+                  <select name="category" [(ngModel)]="newProduct.category">
+                    <option value="TYRE">Tyre</option>
+                    <option value="RIM">Rim</option>
+                  </select>
+                </label>
+                <label>
+                  Product name
+                  <input
+                    name="name"
+                    [(ngModel)]="newProduct.name"
+                    placeholder="Enter product name"
+                    required
+                  />
+                </label>
+
+                <label>
+                  Brand
+                  <input
+                    name="brand"
+                    [(ngModel)]="newProduct.brand"
+                    placeholder="Enter brand"
+                    required
+                  />
+                </label>
+
+                <label>
+                  Price (R)
+                  <input
+                    type="number"
+                    name="price"
+                    [(ngModel)]="newProduct.price"
+                    min="0.01"
+                    step="0.01"
+                    required
+                  />
+                </label>
+
+                <label>
+                  Stock quantity
+                  <input
+                    type="number"
+                    name="stock"
+                    [(ngModel)]="newProduct.stock"
+                    min="0"
+                    step="1"
+                    required
+                  />
+                </label>
+
+                @if (newProduct.category === 'TYRE') {
+                  <label>
+                    Tyre size
+                    <input
+                      name="size"
+                      [(ngModel)]="newProduct.size"
+                      placeholder="225/45R17"
+                      required
+                    />
+                  </label>
+
+                  <label>
+                    Season
+                    <input name="season" [(ngModel)]="newProduct.season" placeholder="Summer" />
+                  </label>
+
+                  <label>
+                    Load index
+                    <input name="loadIndex" [(ngModel)]="newProduct.loadIndex" placeholder="91" />
+                  </label>
+
+                  <label>
+                    Speed rating
+                    <input
+                      name="speedRating"
+                      [(ngModel)]="newProduct.speedRating"
+                      placeholder="W"
+                    />
+                  </label>
+
+                  <label class="checkbox-label">
+                    <input type="checkbox" name="runFlat" [(ngModel)]="newProduct.runFlat" />
+                    Run-flat tyre
+                  </label>
+                } @else {
+                  <label>
+                    Diameter (inches)
+                    <input
+                      type="number"
+                      name="diameter"
+                      [(ngModel)]="newProduct.diameter"
+                      min="0.1"
+                      step="0.1"
+                      required
+                    />
+                  </label>
+
+                  <label>
+                    Width (inches)
+                    <input
+                      type="number"
+                      name="width"
+                      [(ngModel)]="newProduct.width"
+                      min="0.1"
+                      step="0.1"
+                      required
+                    />
+                  </label>
+
+                  <label>
+                    Bolt pattern
+                    <input
+                      name="boltPattern"
+                      [(ngModel)]="newProduct.boltPattern"
+                      placeholder="5x114.3"
+                      required
+                    />
+                  </label>
+
+                  <label>
+                    Offset (mm)
+                    <input
+                      type="number"
+                      name="offset"
+                      [(ngModel)]="newProduct.offset"
+                      step="1"
+                      required
+                    />
+                  </label>
+
+                  <label>
+                    Material
+                    <select name="material" [(ngModel)]="newProduct.material">
+                      <option value="STEEL">Steel</option>
+                      <option value="ALUMINUM">Aluminum</option>
+                      <option value="ALLOY">Alloy</option>
+                    </select>
+                  </label>
+
+                  <label>
+                    Colour
+                    <input name="color" [(ngModel)]="newProduct.color" placeholder="Gloss Black" />
+                  </label>
+                }
+              </div>
+
+              @if (saveError) {
+                <p class="form-error">{{ saveError }}</p>
+              }
+
+              <div class="form-actions">
+                <button
+                  type="button"
+                  class="cancel-button"
+                  (click)="cancelAddProduct()"
+                  [disabled]="savingProduct"
+                >
+                  Cancel
+                </button>
+                <button type="submit" class="add-button" [disabled]="savingProduct">
+                  {{ savingProduct ? 'Saving...' : 'Save product' }}
+                </button>
+              </div>
+            </form>
+          }
+
+          @if (saveSuccess) {
+            <p class="form-success">{{ saveSuccess }}</p>
+          }
+
+          @if (loadingProducts) {
+            <p class="placeholder">Loading products...</p>
+          } @else if (productsError) {
+            <p class="placeholder">{{ productsError }}</p>
+            <button type="button" (click)="loadProducts()">Try again</button>
+          } @else if (products.length === 0) {
+            <p class="placeholder">No products found.</p>
+          } @else {
+            <div class="table-wrapper">
+              <table class="inventory-table">
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th>Category</th>
+                    <th>Size</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (product of products; track product.category + product.productID) {
+                    <tr>
+                      <td>
+                        <strong>{{ product.name }}</strong>
+                        <small>{{ product.brand }}</small>
+                      </td>
+                      <td>{{ product.category }}</td>
+                      <td>
+                        {{
+                          product.category === 'TYRE'
+                            ? product.size || '—'
+                            : product.diameter
+                              ? product.diameter + '"'
+                              : '—'
+                        }}
+                      </td>
+                      <td>R {{ product.price.toFixed(2) }}</td>
+                      <td>{{ product.stock }}</td>
+                      <td>
+                        <button type="button" class="table-action" disabled>Edit</button>
+                        <button type="button" class="table-action delete" disabled>Delete</button>
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          }
+        }
+
+        @if (activeTab === 'orders') {
+          <div class="panel-header">
+            <h2>Customer orders</h2>
+            <button type="button" class="refresh-button" (click)="loadOrders()">Refresh</button>
+          </div>
+
+          @if (orderMessage) {
+            <p class="form-success">{{ orderMessage }}</p>
+          }
+
+          @if (ordersError) {
+            <p class="form-error order-error">{{ ordersError }}</p>
+          }
+
+          @if (loadingOrders) {
+            <p class="placeholder">Loading orders...</p>
+          } @else if (orders.length === 0 && !ordersError) {
+            <p class="placeholder">No customer orders found.</p>
+          } @else if (orders.length > 0) {
+            <div class="table-wrapper">
+              <table class="inventory-table">
+                <thead>
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Customer ID</th>
+                    <th>Date</th>
+                    <th>Total</th>
+                    <th>Current status</th>
+                    <th>Change status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  @for (order of orders; track order.orderId) {
+                    <tr>
+                      <td>
+                        <strong>#{{ order.orderId }}</strong>
+                      </td>
+                      <td>{{ order.customerId || '—' }}</td>
+                      <td>{{ order.date || '—' }}</td>
+                      <td>R {{ order.totalAmount.toFixed(2) }}</td>
+
+                      <td>
+                        <span
+                          class="order-status"
+                          [class.status-pending]="order.status === 'PENDING'"
+                          [class.status-shipped]="order.status === 'SHIPPED'"
+                          [class.status-delivered]="order.status === 'DELIVERED'"
+                          [class.status-cancelled]="order.status === 'CANCELLED'"
+                        >
+                          {{ order.status }}
+                        </span>
+                      </td>
+
+                      <td>
+                        <select
+                          class="status-select"
+                          [name]="'status-' + order.orderId"
+                          [(ngModel)]="selectedStatuses[order.orderId]"
+                          [disabled]="updatingOrderId !== null"
+                        >
+                          <option value="PENDING">Pending</option>
+                          <option value="SHIPPED">Shipped</option>
+                          <option value="DELIVERED">Delivered</option>
+                          <option value="CANCELLED">Cancelled</option>
+                        </select>
+                      </td>
+
+                      <td>
+                        <button
+                          type="button"
+                          class="add-button"
+                          (click)="updateOrderStatus(order)"
+                          [disabled]="
+                            updatingOrderId !== null ||
+                            selectedStatuses[order.orderId] === order.status
+                          "
+                        >
+                          {{ updatingOrderId === order.orderId ? 'Updating...' : 'Update' }}
+                        </button>
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          }
+        }
+
+        @if (activeTab === 'customers') {
+          <div class="panel-header">
+            <h2>Registered customers</h2>
+            <button type="button" class="refresh-button" (click)="loadCustomers()">Refresh</button>
+          </div>
+
+          @if (loadingCustomers) {
+            <p class="placeholder">Loading customers...</p>
+          } @else if (customersError) {
+            <p class="form-error order-error">{{ customersError }}</p>
+            <button type="button" class="refresh-button" (click)="loadCustomers()">
+              Try again
+            </button>
+          } @else if (customers.length === 0) {
+            <p class="placeholder">No registered customers found.</p>
+          } @else {
+            <div class="table-wrapper">
+              <table class="inventory-table">
+                <thead>
+                  <tr>
+                    <th>Customer ID</th>
+                    <th>Full name</th>
+                    <th>Email address</th>
+                    <th>Phone number</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (customer of customers; track customer.customerId) {
+                    <tr>
+                      <td>
+                        <strong>#{{ customer.customerId }}</strong>
+                      </td>
+                      <td>
+                        {{
+                          ((customer.firstName || '') + ' ' + (customer.lastName || '')).trim() ||
+                            '—'
+                        }}
+                      </td>
+                      <td>{{ customer.email || '—' }}</td>
+                      <td>{{ customer.phone || '—' }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          }
+        }
+      </div>
+    </section>
+  </main>
+</div>
