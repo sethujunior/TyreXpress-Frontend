@@ -6,10 +6,9 @@
 
     <div class="nav-links">
       <a href="/">Home</a>
+      <a href="/products">Products</a>
       <a href="/tyres">Tyres</a>
       <a href="/rims">Rims</a>
-      <a href="/about">About</a>
-      <a href="/contact">Contact</a>
     </div>
 
     <div class="nav-actions">
@@ -27,17 +26,31 @@
     <form (ngSubmit)="login()">
       <div class="form-group">
         <label for="email">Email address</label>
-        <input type="email" id="email"  name="email" [(ngModel)]="email" placeholder="you@example.co.za" required>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          [(ngModel)]="email"
+          placeholder="you@example.co.za"
+          required
+        />
       </div>
 
       <div class="form-group">
         <label for="password">Password</label>
-        <input type="password" id="password" name="password" [(ngModel)]="password" placeholder="••••••••" required>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          [(ngModel)]="password"
+          placeholder="••••••••"
+          required
+        />
       </div>
 
       <div class="login-options">
         <label class="remember">
-          <input type="checkbox" [(ngModel)]="rememberMe" name="rememberMe">
+          <input type="checkbox" [(ngModel)]="rememberMe" name="rememberMe" />
           <span>Remember me</span>
         </label>
         <a href="#">Forgot password?</a>
@@ -49,7 +62,6 @@
           {{ errorMessage }}
         </div>
       }
-      
     </form>
 
     <p class="switch-page">

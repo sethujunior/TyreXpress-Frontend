@@ -8,7 +8,7 @@ import { Cart } from './pages/cart/cart';
 import { Checkout } from './pages/checkout/checkout';
 import { PaymentComponent } from './pages/payment/payment';
 import { CustomerDashboard } from './pages/customer-dashboard/customer-dashboard';
-import { OrderHistory } from './pages/order-history/order-history';
+import { AdminDashboard } from './pages/admin-dashboard/admin-dashboard';
 
 // Customer Dashboard pages
 import { MyOrders } from './pages/my-orders/my-orders';
@@ -81,14 +81,10 @@ export const routes: Routes = [
     path: 'delivery-address',
     component: DeliveryAddress,
   },
-
-  { 
-    path: 'orders', component: OrderHistory 
-
+  {
+    path: 'admin-dashboard',
+    component: AdminDashboard,
   },
-{ 
-  path: '**', redirectTo: '' 
-},
   {
     path: '**',
     redirectTo: '',
