@@ -2,7 +2,7 @@
   display: block;
   font-family: Arial, sans-serif;
   color: #202020;
-   min-height: 100vh;
+  min-height: 100vh;
 }
 * {
   margin: 0;
@@ -28,31 +28,30 @@ button {
   cursor: pointer;
 }
 
-/* NAVBAR */
+/* NAVBAR (matches dashboard) */
 .navbar {
   position: sticky;
   top: 0;
   z-index: 1000;
   width: 100%;
-  height: 56px;
-  background: #171717;
-  color: #fff;
+  background: #fff;
+  color: var(--brand-dark);
+  border-bottom: 1px solid var(--border-light);
 }
 
 .navbar-container {
   width: 100%;
   max-width: 1280px;
-  height: 100%;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 22px 24px;
   display: flex;
   align-items: center;
 }
 
 .logo-text {
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: -0.4px;
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--brand-dark);
 }
 
 .logo-text span {
@@ -68,9 +67,9 @@ button {
 }
 
 .nav-links a {
-  color: white;
-  font-size: 13px;
-  font-weight: 500;
+  color: #333;
+  font-size: 15px;
+  font-weight: 600;
   transition: color 0.2s ease;
 }
 
@@ -89,8 +88,7 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: #fff;
-  text-decoration: none;
+  color: var(--brand-dark);
   padding: 8px;
   transition: color 0.2s ease;
   margin-right: 12px;
@@ -125,12 +123,13 @@ button {
   }
 }
 
-.login-btn {
-  padding: 8px 14px;
+.login-btn,
+.register-btn {
+  padding: 10px 18px;
   background: var(--brand-accent);
   color: #fff;
-  border-radius: 4px;
-  font-size: 13px;
+  border-radius: 6px;
+  font-size: 14px;
   font-weight: 600;
   border: 1px solid var(--brand-accent);
 }
@@ -139,44 +138,40 @@ button {
   cursor: pointer;
 }
 
-.register-btn {
-  padding: 8px 14px;
-  background: var(--brand-accent);
-  color: #fff;
-  border-radius: 4px;
-  font-size: 13px;
-  font-weight: 600;
-  border: 1px solid var(--brand-accent);
-}
-
-.login-btn:hover {
-  background: black;
-}
-
+.login-btn:hover,
 .register-btn:hover {
-  background: black;
+  background: var(--brand-dark);
+  border-color: var(--brand-dark);
 }
 
+/* HERO */
 .hero {
   position: relative;
-  width: 100%;
-  height: 345px;
-  overflow: hidden;
-  background: #111;
+  min-height: 420px;
   display: flex;
   align-items: center;
+  overflow: hidden;
+  background-color: #0b0b0b;
 }
 
-.hero-image-space {
+.hero-video-bg {
   position: absolute;
-  inset: 0;
-  background-color: #111;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
 }
 
 .hero-overlay {
   position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, rgba(0, 0, 0, 0.88), rgba(0, 0, 0, 0.42));
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.4) 100%);
+  z-index: 1;
 }
 
 .hero-content {
@@ -227,7 +222,7 @@ button {
 .primary-btn,
 .secondary-btn {
   padding: 10px 17px;
-  border-radius: 4px;
+  border-radius: 6px;
   font-size: 13px;
   font-weight: 600;
 }
@@ -238,7 +233,7 @@ button {
 }
 
 .primary-btn:hover {
-  background: var(--brand-accent);
+  background: #db6413;
 }
 
 .secondary-btn {
@@ -251,6 +246,7 @@ button {
   color: var(--brand-accent);
 }
 
+/* PRODUCTS */
 .products-section {
   width: 100%;
   max-width: 1280px;
@@ -290,10 +286,6 @@ button {
   font-weight: 600;
 }
 
-.view-all:hover {
-  color: var(--brand-accent);
-}
-
 .products-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -301,10 +293,9 @@ button {
 }
 
 /* TABLET */
-
 @media (max-width: 1000px) {
   .navbar-container {
-    padding: 0 20px;
+    padding: 20px;
   }
 
   .nav-links {
@@ -330,14 +321,9 @@ button {
 }
 
 /* MOBILE */
-
 @media (max-width: 768px) {
-  .navbar {
-    height: auto;
-  }
-
   .navbar-container {
-    padding: 11px 18px;
+    padding: 14px 18px;
     flex-wrap: wrap;
     gap: 10px;
   }
@@ -359,7 +345,7 @@ button {
   }
 
   .hero {
-    height: 330px;
+    min-height: 340px;
   }
 
   .hero-content {
@@ -399,6 +385,7 @@ button {
   }
 }
 
+/* SPINNING WHEEL */
 .wheel-scene {
   position: absolute;
   top: 50%;
@@ -438,7 +425,7 @@ button {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: #f58220;
+  background: var(--brand-accent);
   border: 4px solid #fff;
 }
 @keyframes spin {

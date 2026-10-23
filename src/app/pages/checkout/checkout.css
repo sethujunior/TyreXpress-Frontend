@@ -8,29 +8,31 @@
   background: #f7f7f7;
 }
 .checkout-header {
-  background: #171717;
-  padding: 22px 6%;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #fff;
+  padding: 22px 7%;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 15px;
+  border-bottom: 1px solid var(--border-light);
 }
 .brand {
-  color: white;
-  font-size: 24px;
-  font-weight: 900;
+  color: var(--brand-dark);
+  font-size: 26px;
+  font-weight: 800;
   text-decoration: none;
 }
 .brand span {
   color: var(--brand-accent);
 }
 .back-link {
-  color: white;
-  text-decoration: none;
+  color: #333;
+  font-weight: 600;
   font-size: 14px;
-}
-.back-link:hover {
-  color: var(--brand-accent);
+  text-decoration: none;
 }
 .checkout-container {
   max-width: 1200px;

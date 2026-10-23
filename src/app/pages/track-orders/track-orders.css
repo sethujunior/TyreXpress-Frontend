@@ -2,24 +2,27 @@
   min-height: 100vh;
   background: #f5f6f8;
   font-family: Arial, sans-serif;
-  color: #171717;
+  color: var(--brand-dark);
 }
 
+/* HEADER (matches dashboard) */
 .dashboard-header {
   display: flex;
+  position: sticky;
+  top: 0;
+  z-index: 100;
   align-items: center;
   justify-content: space-between;
-  padding: 28px 7%;
+  padding: 22px 7%;
   background: #fff;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid var(--border-light);
 }
 
 .logo {
-  font-size: 32px;
+  font-size: 26px;
   font-weight: 800;
-  color: #171717;
+  color: var(--brand-dark);
   text-decoration: none;
-  letter-spacing: -1px;
 }
 
 .logo span {
@@ -29,13 +32,13 @@
 .dashboard-header nav {
   display: flex;
   align-items: center;
-  gap: 35px;
+  gap: 25px;
 }
 
 .dashboard-header nav > a {
-  color: #171717;
+  color: #333;
   text-decoration: none;
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 600;
 }
 
@@ -49,37 +52,42 @@
 }
 
 .cart-link {
-  display: flex;
+  position: relative;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  position: relative;
-  color: #171717;
+  color: inherit;
   text-decoration: none;
+  padding: 8px;
+}
+
+.cart-link:hover {
+  color: var(--brand-accent);
 }
 
 .cart-count {
   position: absolute;
-  top: -10px;
-  right: -12px;
+  top: -5px;
+  right: -7px;
   background: var(--brand-accent);
-  color: white;
+  color: #fff;
   border-radius: 50%;
-  min-width: 18px;
-  height: 18px;
+  min-width: 17px;
+  height: 17px;
   padding: 0 4px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 700;
 }
 
 .dashboard-header button {
-  padding: 13px 27px;
-  background: #171717;
+  padding: 11px 20px;
+  background: var(--brand-dark);
   color: white;
   border: none;
-  border-radius: 8px;
+  border-radius: 6px;
   font-size: 16px;
   cursor: pointer;
 }
@@ -88,10 +96,11 @@
   background: #333;
 }
 
+/* CONTENT */
 .tracking-content {
-  max-width: 1400px;
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 40px 4%;
+  padding: 45px 25px;
 }
 
 .back-link {
@@ -112,26 +121,26 @@
 }
 
 .page-heading h1 {
-  font-size: 36px;
+  font-size: 30px;
   margin: 0 0 12px;
 }
 
 .page-heading p {
-  font-size: 17px;
+  font-size: 16px;
   color: #666;
   margin: 0;
 }
 
 .tracking-card {
-  background: white;
-  padding: 35px;
-  border: 1px solid #e5e7eb;
-  border-radius: 18px;
+  background: #fff;
+  padding: 28px;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-card);
   margin-bottom: 25px;
 }
 
 .tracking-card h2 {
-  font-size: 25px;
+  font-size: 20px;
   margin: 0 0 12px;
 }
 
@@ -140,6 +149,7 @@
   margin-bottom: 25px;
 }
 
+/* ORDER LIST */
 .order-list {
   display: grid;
   gap: 12px;
@@ -150,10 +160,10 @@
   justify-content: space-between;
   align-items: center;
   width: 100%;
-  padding: 20px;
+  padding: 18px;
   background: #fff;
-  border: 1px solid #e5e7eb;
-  border-radius: 10px;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
   text-align: left;
   cursor: pointer;
 }
@@ -180,7 +190,7 @@
 
 .order-info strong,
 .order-info-right strong {
-  font-size: 16px;
+  font-size: 15px;
 }
 
 .order-info small {
@@ -193,6 +203,7 @@
   font-size: 13px;
 }
 
+/* TRACKING */
 .tracking-heading {
   display: flex;
   justify-content: space-between;
@@ -206,11 +217,11 @@
 }
 
 .status-badge {
-  padding: 9px 17px;
-  background: #fff0e8;
+  padding: 8px 15px;
+  background: #fff1eb;
   color: var(--brand-accent);
   border-radius: 25px;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -284,12 +295,13 @@
 
 .cancelled-message {
   padding: 20px;
-  border-radius: 10px;
+  border-radius: 8px;
   background: #fee2e2;
   color: #b91c1c;
   font-weight: 600;
 }
 
+/* STATES */
 .empty-state {
   text-align: center;
   padding: 55px 20px;
@@ -306,25 +318,30 @@
   background: var(--brand-accent);
   color: #fff;
   text-decoration: none;
-  border-radius: 8px;
+  border-radius: 6px;
   font-weight: 700;
+}
+
+.shop-btn:hover {
+  background: #db6413;
 }
 
 .error-message {
   color: #dc2626;
 }
 
+/* MOBILE */
 @media (max-width: 768px) {
   .dashboard-header {
     flex-direction: column;
-    gap: 20px;
+    gap: 18px;
     padding: 20px;
   }
 
   .dashboard-header nav {
     flex-wrap: wrap;
     justify-content: center;
-    gap: 18px;
+    gap: 15px;
   }
 
   .tracking-content {
@@ -332,7 +349,7 @@
   }
 
   .page-heading h1 {
-    font-size: 28px;
+    font-size: 24px;
   }
 
   .tracking-card {

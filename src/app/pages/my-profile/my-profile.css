@@ -2,24 +2,27 @@
   min-height: 100vh;
   background: #f5f6f8;
   font-family: Arial, sans-serif;
-  color: #171717;
+  color: var(--brand-dark);
 }
 
+/* HEADER (matches dashboard) */
 .dashboard-header {
   display: flex;
+  position: sticky;
+  top: 0;
+  z-index: 100;
   align-items: center;
   justify-content: space-between;
-  padding: 28px 7%;
+  padding: 22px 7%;
   background: #fff;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid var(--border-light);
 }
 
 .logo {
-  font-size: 32px;
+  font-size: 26px;
   font-weight: 800;
-  color: #171717;
+  color: var(--brand-dark);
   text-decoration: none;
-  letter-spacing: -1px;
 }
 
 .logo span {
@@ -29,13 +32,13 @@
 .dashboard-header nav {
   display: flex;
   align-items: center;
-  gap: 35px;
+  gap: 25px;
 }
 
 .dashboard-header nav > a {
-  color: #171717;
+  color: #333;
   text-decoration: none;
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 600;
 }
 
@@ -49,37 +52,42 @@
 }
 
 .cart-link {
-  display: flex;
+  position: relative;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  position: relative;
-  color: #171717;
+  color: inherit;
   text-decoration: none;
+  padding: 8px;
+}
+
+.cart-link:hover {
+  color: var(--brand-accent);
 }
 
 .cart-count {
   position: absolute;
-  top: -10px;
-  right: -12px;
+  top: -5px;
+  right: -7px;
   background: var(--brand-accent);
-  color: white;
+  color: #fff;
   border-radius: 50%;
-  min-width: 18px;
-  height: 18px;
+  min-width: 17px;
+  height: 17px;
   padding: 0 4px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 700;
 }
 
 .dashboard-header button {
-  padding: 13px 27px;
-  background: #171717;
+  padding: 11px 20px;
+  background: var(--brand-dark);
   color: white;
   border: none;
-  border-radius: 8px;
+  border-radius: 6px;
   font-size: 16px;
   cursor: pointer;
 }
@@ -88,10 +96,11 @@
   background: #333;
 }
 
+/* CONTENT */
 .profile-content {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 40px 4%;
+  padding: 45px 25px;
 }
 
 .back-link {
@@ -112,47 +121,47 @@
 }
 
 .page-heading h1 {
-  font-size: 36px;
+  font-size: 30px;
   margin: 0 0 12px;
 }
 
 .page-heading p {
-  font-size: 17px;
+  font-size: 16px;
   color: #666;
   margin: 0;
 }
 
 .profile-card {
   background: #fff;
-  padding: 35px;
-  border: 1px solid #e5e7eb;
-  border-radius: 18px;
+  padding: 28px;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-card);
 }
 
 .profile-header {
   display: flex;
   align-items: center;
   gap: 20px;
-  padding-bottom: 30px;
+  padding-bottom: 25px;
   border-bottom: 1px solid #eee;
 }
 
 .avatar {
-  width: 75px;
-  height: 75px;
+  width: 70px;
+  height: 70px;
   border-radius: 50%;
-  background: #fff0e8;
+  background: #fff1eb;
   color: var(--brand-accent);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 28px;
+  font-size: 26px;
   font-weight: 800;
 }
 
 .profile-header h2 {
   margin: 0 0 8px;
-  font-size: 26px;
+  font-size: 22px;
 }
 
 .profile-header p {
@@ -161,11 +170,11 @@
 }
 
 .section-heading {
-  margin: 30px 0 25px;
+  margin: 28px 0 22px;
 }
 
 .section-heading h3 {
-  font-size: 22px;
+  font-size: 20px;
   margin: 0 0 8px;
 }
 
@@ -177,95 +186,80 @@
 .profile-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 25px;
+  gap: 22px;
 }
 
 .info-group label {
   display: block;
-  margin-bottom: 10px;
-  font-size: 14px;
+  margin-bottom: 8px;
+  font-size: 13px;
   font-weight: 600;
   color: #666;
 }
 
 .info-value {
-  padding: 16px;
-  border: 1px solid #e5e7eb;
-  border-radius: 9px;
+  padding: 13px 14px;
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
   background: #f9fafb;
-  font-size: 16px;
+  font-size: 14px;
   overflow-wrap: anywhere;
-}
-
-.profile-actions {
-  margin-top: 35px;
-  padding-top: 25px;
-  border-top: 1px solid #eee;
-}
-
-.address-btn {
-  display: inline-block;
-  padding: 14px 24px;
-  background: var(--brand-accent);
-  color: white;
-  text-decoration: none;
-  border-radius: 8px;
-  font-weight: 700;
-}
-
-.address-btn:hover {
-  background: var(--brand-accent);
-}
-
-.error-message {
-  color: #dc2626;
 }
 
 .info-group input {
   width: 100%;
   box-sizing: border-box;
-  padding: 16px;
-  border: 1px solid #d1d5db;
-  border-radius: 9px;
+  padding: 13px 14px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
   background: #fff;
-  color: #171717;
-  font-size: 16px;
+  color: var(--brand-dark);
+  font-size: 14px;
 }
 
 .info-group input:focus {
   outline: none;
   border-color: var(--brand-accent);
+  box-shadow: 0 0 0 3px rgba(245, 130, 32, 0.15);
 }
 
+/* ACTIONS */
 .profile-actions {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 15px;
+  margin-top: 30px;
+  padding-top: 25px;
+  border-top: 1px solid #eee;
 }
 
+.address-btn,
 .edit-btn {
+  display: inline-block;
   padding: 14px 24px;
   background: var(--brand-accent);
   color: #fff;
   border: none;
-  border-radius: 8px;
-  font-size: 16px;
+  border-radius: 6px;
+  font-size: 14px;
   font-weight: 700;
+  text-decoration: none;
   cursor: pointer;
 }
 
+.address-btn:hover,
 .edit-btn:hover {
-  background: var(--brand-accent);
+  background: #db6413;
 }
 
 .cancel-btn {
   padding: 14px 24px;
   background: #e5e7eb;
-  color: #171717;
+  color: var(--brand-dark);
   border: none;
-  border-radius: 8px;
-  font-size: 16px;
+  border-radius: 6px;
+  font-size: 14px;
   cursor: pointer;
 }
 
@@ -275,23 +269,28 @@
   cursor: not-allowed;
 }
 
+.error-message {
+  color: #dc2626;
+}
+
 .success-message {
   color: #15803d;
   font-weight: 600;
   margin-bottom: 20px;
 }
 
+/* MOBILE */
 @media (max-width: 768px) {
   .dashboard-header {
     flex-direction: column;
-    gap: 20px;
+    gap: 18px;
     padding: 20px;
   }
 
   .dashboard-header nav {
     flex-wrap: wrap;
     justify-content: center;
-    gap: 18px;
+    gap: 15px;
   }
 
   .profile-content {
@@ -299,7 +298,7 @@
   }
 
   .page-heading h1 {
-    font-size: 28px;
+    font-size: 24px;
   }
 
   .profile-card {

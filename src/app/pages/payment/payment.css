@@ -1,31 +1,34 @@
 .payment-page {
   min-height: 100vh;
   background: #f6f7f9;
-  color: #191919;
+  color: var(--brand-dark);
   font-family: Arial, sans-serif;
 }
 .payment-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 22px 6%;
+  padding: 22px 7%;
   background: #fff;
-  border-bottom: 1px solid #e5e5e5;
+  border-bottom: 1px solid var(--border-light);
 }
 .brand {
   text-decoration: none;
-  color: #111;
-  font-size: 24px;
+  color: var(--brand-dark);
+  font-size: 26px;
   font-weight: 800;
-  letter-spacing: 1px;
 }
 .brand span {
   color: var(--brand-accent);
 }
 .back-link {
-  color: #555;
+  color: #333;
   text-decoration: none;
   font-size: 14px;
+  font-weight: 600;
 }
 .back-link:hover {
   color: var(--brand-accent);
@@ -65,10 +68,9 @@
 .payment-card,
 .payment-summary {
   background: #fff;
-  border: 1px solid #e9e9e9;
-  border-radius: 12px;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-card);
   padding: 26px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
 }
 .payment-card h2,
 .payment-summary h2 {
@@ -93,7 +95,7 @@
   align-items: center;
   gap: 15px;
   border: 1px solid #ddd;
-  border-radius: 10px;
+  border-radius: 8px;
   padding: 18px;
   margin-bottom: 12px;
   cursor: pointer;
@@ -164,7 +166,7 @@
   width: 100%;
   padding: 15px;
   border: none;
-  border-radius: 8px;
+  border-radius: 6px;
   background: var(--brand-accent);
   color: #fff;
   font-weight: 700;
@@ -173,7 +175,7 @@
   margin-top: 25px;
 }
 .primary-btn:hover {
-  background: var(--brand-accent);
+  background: #db6413;
 }
 .secure-note {
   text-align: center;
@@ -187,7 +189,7 @@
   background: #fff0f0;
   border: 1px solid #ffd6d6;
   padding: 12px;
-  border-radius: 7px;
+  border-radius: 6px;
   font-size: 13px;
   margin-top: 20px;
 }

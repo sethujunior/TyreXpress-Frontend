@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, Component, ChangeDetectorRef, inject } from '@angular/core';
+import {
+  AfterViewInit,
+  ChangeDetectionStrategy,
+  ChangeDetectorRef,
+  Component,
+  ElementRef,
+  ViewChild,
+  inject,
+} from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { PRODUCTS, RIMS, TYRES } from '../product-catalog';
 import { CartService } from '../../services/cart';
@@ -12,7 +20,9 @@ import { ProductCard } from '../../shared/product-card/product-card';
   templateUrl: './home.html',
   styleUrl: './home.css',
 })
-export class Home {
+export class Home implements AfterViewInit {
+  @ViewChild('heroVideo') heroVideo!: ElementRef<HTMLVideoElement>;
+
   readonly tyres = TYRES;
   readonly rims = RIMS;
 
@@ -29,6 +39,12 @@ export class Home {
     private cdr: ChangeDetectorRef,
   ) {
     this.checkLoginStatus();
+  }
+
+  ngAfterViewInit(): void {
+    const video = this.heroVideo.nativeElement;
+    video.muted = true;
+    video.play().catch(() => {});
   }
 
   checkLoginStatus(): void {
@@ -71,5 +87,4 @@ export class Home {
     this.cartService.addToCart(product);
     this.addedProductId = product.id;
   }
-
 }
