@@ -58,8 +58,14 @@
 </nav>
 
 <section class="hero">
-  <div class="hero-image-space"></div>
+  <!-- Dynamic Looping Hero Video -->
+  <video #heroVideo autoplay muted loop playsinline class="hero-video-bg">
+    <source src="assets/videos/tyre-slideshow.mp4" type="video/mp4" />
+  </video>
+
+  <!-- Dark Overlay to keep white text clear and legible -->
   <div class="hero-overlay"></div>
+
   <div class="hero-content">
     <p class="hero-small-text">TYRES · RIMS</p>
     <h1>
@@ -72,16 +78,8 @@
     </p>
     <div class="hero-buttons">
       <a routerLink="/tyres" class="primary-btn"> Shop tyres </a>
-
       <a routerLink="/rims" class="secondary-btn"> Browse rims </a>
     </div>
-    <div class="wheel-scene">
-  <div class="wheel">
-    <div class="rim">
-      <div class="hub"></div>
-    </div>
-  </div>
-</div>
   </div>
 </section>
 
