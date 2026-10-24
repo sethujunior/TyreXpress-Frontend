@@ -87,21 +87,29 @@
   <div class="section-heading">
     <div>
       <h2>Featured tyres</h2>
-      <p>Best-selling performance and touring tyres this month.</p>
+      <p>Explore tyres available in our store.</p>
     </div>
     <a routerLink="/tyres" class="view-all"> View all tyres → </a>
   </div>
 
-  <div class="products-grid">
-    @for (product of tyres; track product.id) {
-      <app-product-card
-        [product]="product"
-        [showDetails]="false"
-        [added]="addedProductId === product.id"
-        (addToCart)="addToCart($event)"
-      />
-    }
-  </div>
+  @if (loading()) {
+    <p>Loading tyres...</p>
+  } @else if (errorMessage()) {
+    <p>{{ errorMessage() }}</p>
+  } @else if (tyres().length === 0) {
+    <p>No tyres available at the moment.</p>
+  } @else {
+    <div class="products-grid">
+      @for (product of tyres(); track product.id) {
+        <app-product-card
+          [product]="product"
+          [showDetails]="false"
+          [added]="addedProductId === product.id"
+          (addToCart)="addToCart($event)"
+        />
+      }
+    </div>
+  }
 </section>
 
 <section class="products-section rims-section">
@@ -113,14 +121,22 @@
     <a routerLink="/rims" class="view-all"> View all rims → </a>
   </div>
 
-  <div class="products-grid">
-    @for (product of rims; track product.id) {
-      <app-product-card
-        [product]="product"
-        [showDetails]="false"
-        [added]="addedProductId === product.id"
-        (addToCart)="addToCart($event)"
-      />
-    }
-  </div>
+  @if (loading()) {
+    <p>Loading rims...</p>
+  } @else if (errorMessage()) {
+    <p>{{ errorMessage() }}</p>
+  } @else if (rims().length === 0) {
+    <p>No rims available at the moment.</p>
+  } @else {
+    <div class="products-grid">
+      @for (product of rims(); track product.id) {
+        <app-product-card
+          [product]="product"
+          [showDetails]="false"
+          [added]="addedProductId === product.id"
+          (addToCart)="addToCart($event)"
+        />
+      }
+    </div>
+  }
 </section>

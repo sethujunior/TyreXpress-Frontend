@@ -1,6 +1,6 @@
 <div class="admin-dashboard">
   <header class="dashboard-header">
-    <a routerLink="/admin-dashboard" class="logo"> Tyre<span>Xpress</span> </a>
+    <a routerLink="/admin-dashboard" class="logo">Tyre<span>Xpress</span></a>
     <nav>
       <button type="button" (click)="logout()">Logout</button>
     </nav>
@@ -23,13 +23,11 @@
       </div>
       <div class="stat-card">
         <p>Orders</p>
-        <h2>{{ loadingOrders ? '—' : ordersError ? '—' : orders.length }}</h2>
+        <h2>{{ loadingOrders || ordersError ? '—' : orders.length }}</h2>
       </div>
       <div class="stat-card">
         <p>Revenue</p>
-        <h2>
-          {{ loadingRevenue || revenueError ? 'R —' : 'R ' + totalRevenue.toFixed(2) }}
-        </h2>
+        <h2>{{ loadingRevenue || revenueError ? 'R —' : 'R ' + totalRevenue.toFixed(2) }}</h2>
       </div>
     </section>
 
@@ -65,16 +63,21 @@
 
           @if (showAddProduct) {
             <form class="product-form" (ngSubmit)="saveProduct()">
-              <h3>Add new product</h3>
+              <h3>{{ editingProductId !== null ? 'Edit product' : 'Add new product' }}</h3>
 
               <div class="form-grid">
                 <label>
                   Category
-                  <select name="category" [(ngModel)]="newProduct.category">
+                  <select
+                    name="category"
+                    [(ngModel)]="newProduct.category"
+                    [disabled]="editingProductId !== null"
+                  >
                     <option value="TYRE">Tyre</option>
                     <option value="RIM">Rim</option>
                   </select>
                 </label>
+
                 <label>
                   Product name
                   <input
@@ -215,6 +218,55 @@
                 }
               </div>
 
+              @if (editingProductId !== null && newProduct.imageUrl) {
+                <p>Current image:</p>
+                <img
+                  [src]="productImageUrl(newProduct.imageUrl)"
+                  [alt]="newProduct.name"
+                  width="90"
+                  height="90"
+                  style="object-fit: contain"
+                />
+                <p><small>Leave image unchanged to keep the current picture.</small></p>
+              }
+
+              <div class="form-grid">
+                <div>
+                  <label for="imageMethod">Product image method</label>
+                  <select
+                    id="imageMethod"
+                    name="imageMethod"
+                    [ngModel]="imageMethod"
+                    (ngModelChange)="onImageMethodChange($event)"
+                  >
+                    <option value="upload">Upload image from laptop</option>
+                    <option value="url">Paste image URL</option>
+                  </select>
+                </div>
+
+                @if (imageMethod === 'upload') {
+                  <label>
+                    Choose product image (optional)
+                    <input
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp"
+                      (change)="onImageSelected($event)"
+                    />
+                    <small>JPG, PNG or WebP, maximum 5 MB.</small>
+                  </label>
+                } @else {
+                  <label>
+                    Image URL (optional)
+                    <input
+                      type="text"
+                      name="imageUrl"
+                      [(ngModel)]="newProduct.imageUrl"
+                      placeholder="https://example.com/product.jpg"
+                    />
+                  </label>
+                }
+              </div>
+
               @if (saveError) {
                 <p class="form-error">{{ saveError }}</p>
               }
@@ -229,10 +281,20 @@
                   Cancel
                 </button>
                 <button type="submit" class="add-button" [disabled]="savingProduct">
-                  {{ savingProduct ? 'Saving...' : 'Save product' }}
+                  {{
+                    savingProduct
+                      ? 'Saving...'
+                      : editingProductId !== null
+                        ? 'Update product'
+                        : 'Save product'
+                  }}
                 </button>
               </div>
             </form>
+          }
+
+          @if (saveError && !showAddProduct) {
+            <p class="form-error">{{ saveError }}</p>
           }
 
           @if (saveSuccess) {
@@ -263,6 +325,15 @@
                   @for (product of products; track product.category + product.productID) {
                     <tr>
                       <td>
+                        @if (product.imageUrl) {
+                          <img
+                            [src]="productImageUrl(product.imageUrl)"
+                            [alt]="product.name"
+                            width="48"
+                            height="48"
+                            style="object-fit: contain; vertical-align: middle; margin-right: 8px"
+                          />
+                        }
                         <strong>{{ product.name }}</strong>
                         <small>{{ product.brand }}</small>
                       </td>
@@ -279,8 +350,22 @@
                       <td>R {{ product.price.toFixed(2) }}</td>
                       <td>{{ product.stock }}</td>
                       <td>
-                        <button type="button" class="table-action" disabled>Edit</button>
-                        <button type="button" class="table-action delete" disabled>Delete</button>
+                        <button
+                          type="button"
+                          class="table-action"
+                          (click)="editProduct(product)"
+                          [disabled]="savingProduct || deletingProductId !== null"
+                        >
+                          Edit
+                        </button>
+                        <button
+                          type="button"
+                          class="table-action delete"
+                          (click)="deleteProduct(product)"
+                          [disabled]="savingProduct || deletingProductId !== null"
+                        >
+                          {{ deletingProductId === product.productID ? 'Deleting...' : 'Delete' }}
+                        </button>
                       </td>
                     </tr>
                   }
@@ -322,7 +407,6 @@
                     <th>Action</th>
                   </tr>
                 </thead>
-
                 <tbody>
                   @for (order of orders; track order.orderId) {
                     <tr>
@@ -332,7 +416,6 @@
                       <td>{{ order.customerId || '—' }}</td>
                       <td>{{ order.date || '—' }}</td>
                       <td>R {{ order.totalAmount.toFixed(2) }}</td>
-
                       <td>
                         <span
                           class="order-status"
@@ -344,7 +427,6 @@
                           {{ order.status }}
                         </span>
                       </td>
-
                       <td>
                         <select
                           class="status-select"
@@ -358,7 +440,6 @@
                           <option value="CANCELLED">Cancelled</option>
                         </select>
                       </td>
-
                       <td>
                         <button
                           type="button"

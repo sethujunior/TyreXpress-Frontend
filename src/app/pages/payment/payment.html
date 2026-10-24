@@ -54,7 +54,7 @@
                 />
                 <span>
                   <strong>Card Payment</strong>
-                  <small>Requires a secure payment provider</small>
+                  <small>Simulated card payment for testing</small>
                 </span>
               </label>
 
@@ -68,7 +68,7 @@
                 />
                 <span>
                   <strong>Electronic Funds Transfer (EFT)</strong>
-                  <small>Payment instructions will be provided when configured</small>
+                  <small>Simulated EFT payment for testing</small>
                 </span>
               </label>
 
@@ -82,7 +82,7 @@
                 />
                 <span>
                   <strong>Cash</strong>
-                  <small>Available subject to store confirmation</small>
+                  <small>Simulated cash payment for testing</small>
                 </span>
               </label>
             </section>
@@ -101,16 +101,20 @@
                 }
 
                 <p>{{ successMessage }}</p>
+
                 <p>
                   <strong>Payment Method:</strong>
                   {{ selectedMethod }}
                 </p>
+
                 <p>
                   <strong>Payment Status:</strong>
-                  PENDING
+                  PAID
                 </p>
+
                 <p>
-                  Your order has been recorded, but no payment has been charged or verified yet.
+                  Your order has been recorded and your simulated payment has been completed
+                  successfully.
                 </p>
 
                 <a routerLink="/products" class="primary-btn"> Continue Shopping → </a>
@@ -176,11 +180,9 @@
               }
             </button>
 
-            <p class="secure-note">No payment will be taken at this stage.</p>
+            <p class="secure-note">Demo payment only. No real money will be charged.</p>
           } @else {
-            <p class="secure-note">
-              Your order has been saved successfully. Payment is pending confirmation.
-            </p>
+            <p class="secure-note">Your order has been saved successfully. Payment completed.</p>
           }
         </aside>
       </div>

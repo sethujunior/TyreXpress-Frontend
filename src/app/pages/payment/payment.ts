@@ -215,7 +215,7 @@ export class PaymentComponent implements OnInit {
           .create({
             amount: data.subtotal,
             method: this.selectedMethod,
-            status: 'PENDING',
+            status: 'PAID',
             orderID: String(orderId),
           })
           .pipe(timeout(15000)),
@@ -224,8 +224,7 @@ export class PaymentComponent implements OnInit {
 
       this.orderNumber = orderId;
       this.successMessage =
-        `Order #${orderId} has been placed successfully. ` +
-        'Your payment is pending confirmation.';
+        `Order #${orderId} has been placed successfully. ` + 'Your payment was successful.';
 
       sessionStorage.removeItem('tyrexpress_pending_order_id');
       sessionStorage.removeItem('tyrexpress_checkout');

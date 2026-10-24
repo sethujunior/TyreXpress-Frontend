@@ -2,7 +2,7 @@ import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
-import { forkJoin } from 'rxjs';
+import { forkJoin, switchMap, of } from 'rxjs';
 
 type AdminTab = 'products' | 'orders' | 'customers';
 type ProductCategory = 'TYRE' | 'RIM';
@@ -14,9 +14,19 @@ interface AdminProduct {
   brand: string;
   price: number;
   stock: number;
+  imageUrl?: string | null;
   category: ProductCategory;
   size?: string;
+  season?: string;
+  loadIndex?: string;
+  speedRating?: string;
+  runFlat?: boolean;
   diameter?: number;
+  width?: number;
+  boltPattern?: string;
+  offset?: number;
+  material?: string;
+  color?: string;
 }
 
 interface AdminOrder {
@@ -44,6 +54,7 @@ interface AdminPayment {
 }
 
 interface ProductForm {
+  imageUrl: string;
   category: ProductCategory;
   name: string;
   brand: string;
@@ -78,10 +89,14 @@ export class AdminDashboard implements OnInit {
   productsError = '';
 
   showAddProduct = false;
+  editingProductId: number | null = null;
+  deletingProductId: number | null = null;
   savingProduct = false;
   saveError = '';
   saveSuccess = '';
   newProduct: ProductForm = this.emptyProduct();
+  imageMethod: 'upload' | 'url' = 'upload';
+  selectedImage: File | null = null;
 
   orders: AdminOrder[] = [];
   loadingOrders = false;
@@ -107,20 +122,16 @@ export class AdminDashboard implements OnInit {
 
   ngOnInit(): void {
     const storedUser = localStorage.getItem('user');
-
     if (!storedUser) {
       this.router.navigate(['/login']);
       return;
     }
-
     try {
       const user = JSON.parse(storedUser);
-
       if (!user.userId || user.role !== 'ADMIN') {
         this.router.navigate(['/login']);
         return;
       }
-
       this.email = user.email;
       this.loadProducts();
       this.loadOrders();
@@ -134,23 +145,15 @@ export class AdminDashboard implements OnInit {
   loadProducts(): void {
     this.loadingProducts = true;
     this.productsError = '';
-
     forkJoin({
       tyres: this.http.get<AdminProduct[]>('http://localhost:8080/tyres/getAll'),
       rims: this.http.get<AdminProduct[]>('http://localhost:8080/rims/getAll'),
     }).subscribe({
       next: ({ tyres, rims }) => {
         this.products = [
-          ...tyres.map((tyre) => ({
-            ...tyre,
-            category: 'TYRE' as const,
-          })),
-          ...rims.map((rim) => ({
-            ...rim,
-            category: 'RIM' as const,
-          })),
+          ...tyres.map((tyre) => ({ ...tyre, category: 'TYRE' as const })),
+          ...rims.map((rim) => ({ ...rim, category: 'RIM' as const })),
         ];
-
         this.loadingProducts = false;
         this.cdr.markForCheck();
       },
@@ -165,18 +168,13 @@ export class AdminDashboard implements OnInit {
 
   selectTab(tab: AdminTab): void {
     this.activeTab = tab;
-
-    if (tab === 'orders') {
-      this.loadOrders();
-    }
-
-    if (tab === 'customers') {
-      this.loadCustomers();
-    }
+    if (tab === 'orders') this.loadOrders();
+    if (tab === 'customers') this.loadCustomers();
   }
 
   emptyProduct(): ProductForm {
     return {
+      imageUrl: '',
       category: 'TYRE',
       name: '',
       brand: '',
@@ -197,20 +195,125 @@ export class AdminDashboard implements OnInit {
   }
 
   openAddProduct(): void {
+    if (this.savingProduct) return;
+    this.editingProductId = null;
     this.newProduct = this.emptyProduct();
+    this.imageMethod = 'upload';
+    this.selectedImage = null;
     this.saveError = '';
     this.saveSuccess = '';
     this.showAddProduct = true;
   }
 
   cancelAddProduct(): void {
+    if (this.savingProduct) return;
     this.showAddProduct = false;
+    this.editingProductId = null;
+    this.selectedImage = null;
     this.saveError = '';
+  }
+
+  onImageMethodChange(method: 'upload' | 'url'): void {
+    this.imageMethod = method;
+    this.selectedImage = null;
+    this.saveError = '';
+  }
+
+  editProduct(product: AdminProduct): void {
+    if (this.savingProduct || this.deletingProductId !== null) return;
+    this.editingProductId = product.productID;
+    this.newProduct = {
+      imageUrl: product.imageUrl ?? '',
+      category: product.category,
+      name: product.name,
+      brand: product.brand,
+      price: product.price,
+      stock: product.stock,
+      size: product.size ?? '',
+      season: product.season ?? '',
+      loadIndex: product.loadIndex ?? '',
+      speedRating: product.speedRating ?? '',
+      runFlat: product.runFlat ?? false,
+      diameter: product.diameter ?? 0,
+      width: product.width ?? 0,
+      boltPattern: product.boltPattern ?? '',
+      offset: product.offset ?? 0,
+      material: product.material ?? 'ALLOY',
+      color: product.color ?? '',
+    };
+    this.imageMethod = 'upload';
+    this.selectedImage = null;
+    this.saveError = '';
+    this.saveSuccess = '';
+    this.showAddProduct = true;
+    this.cdr.markForCheck();
+  }
+
+  deleteProduct(product: AdminProduct): void {
+    if (this.savingProduct || this.deletingProductId !== null) return;
+    if (!window.confirm(`Delete ${product.name}? This cannot be undone.`)) return;
+
+    this.deletingProductId = product.productID;
+    this.saveError = '';
+    this.saveSuccess = '';
+    const kind = product.category === 'TYRE' ? 'tyres' : 'rims';
+
+    this.http
+      .delete<boolean>(`http://localhost:8080/${kind}/delete/${product.productID}`)
+      .subscribe({
+        next: (deleted) => {
+          this.deletingProductId = null;
+          if (!deleted) {
+            this.saveError = 'Product was not found or could not be deleted.';
+          } else {
+            if (this.editingProductId === product.productID) {
+              this.cancelAddProduct();
+            }
+            this.saveSuccess = 'Product deleted successfully!';
+            this.loadProducts();
+          }
+          this.cdr.markForCheck();
+        },
+        error: (error) => {
+          console.error('Failed to delete product:', error);
+          this.deletingProductId = null;
+          this.saveError = 'Unable to delete product. Please try again.';
+          this.cdr.markForCheck();
+        },
+      });
+  }
+
+  onImageSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0] ?? null;
+    this.selectedImage = null;
+    this.saveError = '';
+    if (!file) return;
+
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+      this.saveError = 'Choose a JPG, PNG or WebP image.';
+      input.value = '';
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      this.saveError = 'Image must not exceed 5 MB.';
+      input.value = '';
+      return;
+    }
+    this.selectedImage = file;
+  }
+
+  productImageUrl(imageUrl?: string | null): string {
+    if (!imageUrl) return '';
+    if (imageUrl.startsWith('/uploads/')) {
+      return 'http://localhost:8080' + imageUrl;
+    }
+    return imageUrl;
   }
 
   saveProduct(): void {
     if (this.savingProduct) return;
-
     this.saveError = '';
     this.saveSuccess = '';
 
@@ -246,16 +349,29 @@ export class AdminDashboard implements OnInit {
       return;
     }
 
+    if (
+      this.imageMethod === 'url' &&
+      p.imageUrl.trim() &&
+      !/^https:\/\/[^\s]+$/i.test(p.imageUrl.trim()) &&
+      !p.imageUrl.trim().startsWith('/assets/') &&
+      !p.imageUrl.trim().startsWith('/uploads/')
+    ) {
+      this.saveError = 'Enter an HTTPS image URL or a valid local image path.';
+      return;
+    }
+
     const common = {
       name: p.name.trim(),
       brand: p.brand.trim(),
       price: p.price,
       stock: p.stock,
+      imageUrl: p.imageUrl.trim() || null,
     };
 
     const isTyre = p.category === 'TYRE';
-
-    const url = isTyre ? 'http://localhost:8080/tyres/create' : 'http://localhost:8080/rims/create';
+    const editing = this.editingProductId !== null;
+    const baseUrl = isTyre ? 'http://localhost:8080/tyres' : 'http://localhost:8080/rims';
+    const url = `${baseUrl}/${editing ? 'update' : 'create'}`;
 
     const payload = isTyre
       ? {
@@ -276,24 +392,52 @@ export class AdminDashboard implements OnInit {
           color: p.color.trim(),
         };
 
+    const requestBody = {
+      ...payload,
+      ...(editing ? { productID: this.editingProductId } : {}),
+    };
+
     this.savingProduct = true;
 
-    this.http.post(url, payload).subscribe({
-      next: () => {
-        this.savingProduct = false;
-        this.showAddProduct = false;
-        this.saveSuccess = 'Product added successfully!';
-        this.newProduct = this.emptyProduct();
-        this.loadProducts();
-        this.cdr.markForCheck();
-      },
-      error: (error) => {
-        console.error('Failed to add product:', error);
-        this.savingProduct = false;
-        this.saveError = 'Unable to save product. Please check the details.';
-        this.cdr.markForCheck();
-      },
-    });
+    const imageUpload$ =
+      this.imageMethod === 'upload' && this.selectedImage
+        ? (() => {
+            const formData = new FormData();
+            formData.append('file', this.selectedImage!);
+            return this.http.post<{ imageUrl: string }>(
+              'http://localhost:8080/images/upload',
+              formData,
+            );
+          })()
+        : of({ imageUrl: common.imageUrl });
+
+    imageUpload$
+      .pipe(
+        switchMap(({ imageUrl }) => {
+          const body = { ...requestBody, imageUrl };
+          return editing ? this.http.put(url, body) : this.http.post(url, body);
+        }),
+      )
+      .subscribe({
+        next: () => {
+          this.savingProduct = false;
+          this.showAddProduct = false;
+          this.selectedImage = null;
+          this.editingProductId = null;
+          this.saveSuccess = editing
+            ? 'Product updated successfully!'
+            : 'Product added successfully!';
+          this.newProduct = this.emptyProduct();
+          this.loadProducts();
+          this.cdr.markForCheck();
+        },
+        error: (error) => {
+          console.error('Failed to save product:', error);
+          this.savingProduct = false;
+          this.saveError = 'Unable to save the product. Please try again.';
+          this.cdr.markForCheck();
+        },
+      });
   }
 
   loadOrders(): void {
@@ -305,11 +449,9 @@ export class AdminDashboard implements OnInit {
       next: (orders) => {
         this.orders = orders;
         this.selectedStatuses = {};
-
         for (const order of orders) {
           this.selectedStatuses[order.orderId] = order.status;
         }
-
         this.loadingOrders = false;
         this.cdr.markForCheck();
       },
@@ -324,9 +466,7 @@ export class AdminDashboard implements OnInit {
 
   updateOrderStatus(order: AdminOrder): void {
     if (this.updatingOrderId !== null) return;
-
     const newStatus = this.selectedStatuses[order.orderId];
-
     if (!newStatus || newStatus === order.status) return;
 
     this.updatingOrderId = order.orderId;
@@ -335,31 +475,25 @@ export class AdminDashboard implements OnInit {
 
     const url = `http://localhost:8080/orders/update-status/${order.orderId}`;
 
-    this.http
-      .put<AdminOrder>(url, null, {
-        params: { status: newStatus },
-      })
-      .subscribe({
-        next: (updatedOrder) => {
-          order.status = updatedOrder.status;
-          this.selectedStatuses[order.orderId] = updatedOrder.status;
-          this.updatingOrderId = null;
-          this.orderMessage = `Order #${order.orderId} updated successfully!`;
-          this.cdr.markForCheck();
-        },
-        error: (error) => {
-          console.error('Failed to update order:', error);
-
-          this.ordersError =
-            newStatus === 'SHIPPED' || newStatus === 'DELIVERED'
-              ? 'Unable to update order. Check that the linked payment is PAID.'
-              : 'Unable to update order status. Please try again.';
-
-          this.selectedStatuses[order.orderId] = order.status;
-          this.updatingOrderId = null;
-          this.cdr.markForCheck();
-        },
-      });
+    this.http.put<AdminOrder>(url, null, { params: { status: newStatus } }).subscribe({
+      next: (updatedOrder) => {
+        order.status = updatedOrder.status;
+        this.selectedStatuses[order.orderId] = updatedOrder.status;
+        this.updatingOrderId = null;
+        this.orderMessage = `Order #${order.orderId} updated successfully!`;
+        this.cdr.markForCheck();
+      },
+      error: (error) => {
+        console.error('Failed to update order:', error);
+        this.ordersError =
+          newStatus === 'SHIPPED' || newStatus === 'DELIVERED'
+            ? 'Unable to update order. Check that the linked payment is PAID.'
+            : 'Unable to update order status. Please try again.';
+        this.selectedStatuses[order.orderId] = order.status;
+        this.updatingOrderId = null;
+        this.cdr.markForCheck();
+      },
+    });
   }
 
   loadCustomers(): void {
@@ -388,11 +522,9 @@ export class AdminDashboard implements OnInit {
     this.http.get<AdminPayment[]>('http://localhost:8080/payment/getall').subscribe({
       next: (payments) => {
         this.payments = payments;
-
         this.totalRevenue = payments
           .filter((payment) => payment.status === 'PAID')
           .reduce((total, payment) => total + payment.amount, 0);
-
         this.loadingRevenue = false;
         this.cdr.markForCheck();
       },
