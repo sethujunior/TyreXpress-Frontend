@@ -8,6 +8,7 @@ export interface Product {
   size: string;
   stock: string;
   price: string;
+  imageUrl: string | null;
   image: string;
   imageWidth: number;
   imageHeight: number;

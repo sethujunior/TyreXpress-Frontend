@@ -6,8 +6,201 @@ body {
 
 :root {
   --brand-accent: #e85d32;
+  --btn-red: var(--brand-accent);
+  --btn-red-hover: #c94725;
+  --btn-red-active: #a9381d;
+  --btn-black: #171717;
+  --btn-black-hover: #303030;
+  --btn-focus-ring: #111;
 }
 
 * {
   box-sizing: border-box;
+}
+
+button,
+input[type='button'],
+input[type='submit'],
+input[type='reset'],
+a[class*='btn'],
+a[class*='button'],
+a[class*='action'],
+a.detail-view-cart,
+a.cart-link,
+a.icon-link,
+a.back-link,
+a.detail-cart-link,
+a[class*='footer'],
+nav a,
+[role='button'] {
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+  cursor: pointer;
+}
+
+html body button.primary-btn,
+html body a.primary-btn,
+html body button.submit-btn,
+html body button.add-cart,
+html body button.detail-add-cart,
+html body a.detail-add-cart,
+html body button.login-btn,
+html body button.register-btn,
+html body a.login-btn,
+html body a.register-btn,
+html body button.add-button,
+html body button.save-btn,
+html body button.edit-btn,
+html body a.shop-btn,
+html body a.card-action,
+html body a.action-button.primary,
+html body .view-details {
+  background-color: var(--btn-red) !important;
+  border-color: var(--btn-red) !important;
+  color: #fff !important;
+}
+
+button:focus-visible,
+input[type='button']:focus-visible,
+input[type='submit']:focus-visible,
+input[type='reset']:focus-visible,
+a:focus-visible,
+[role='button']:focus-visible {
+  outline: 3px solid var(--btn-focus-ring);
+  outline-offset: 3px;
+}
+
+html body button:not(:disabled):hover,
+html body input[type='button']:not(:disabled):hover,
+html body input[type='submit']:not(:disabled):hover,
+html body input[type='reset']:not(:disabled):hover,
+html body [role='button']:not([aria-disabled='true']):hover,
+html body a.secondary-btn:hover,
+html body a.detail-view-cart:hover,
+html body a.address-btn:hover,
+html body a.cancel-btn:hover {
+  background-color: var(--btn-black) !important;
+  border-color: var(--btn-black) !important;
+  color: #fff !important;
+  box-shadow: 0 4px 10px rgb(0 0 0 / 18%) !important;
+  transform: translateY(-1px);
+}
+
+html body button:not(:disabled):active,
+html body input[type='button']:not(:disabled):active,
+html body input[type='submit']:not(:disabled):active,
+html body input[type='reset']:not(:disabled):active,
+html body [role='button']:not([aria-disabled='true']):active,
+html body a.secondary-btn:active,
+html body a.detail-view-cart:active,
+html body a.address-btn:active,
+html body a.cancel-btn:active {
+  background-color: var(--btn-black-hover) !important;
+  border-color: var(--btn-black-hover) !important;
+  color: #fff !important;
+  box-shadow: inset 0 2px 4px rgb(0 0 0 / 24%) !important;
+  transform: translateY(0) scale(0.98);
+}
+
+html body button.primary-btn:not(:disabled):hover,
+html body a.primary-btn:hover,
+html body button.submit-btn:not(:disabled):hover,
+html body button.add-cart:not(:disabled):hover,
+html body button.detail-add-cart:not(:disabled):hover,
+html body a.detail-add-cart:hover,
+html body button.login-btn:not(:disabled):hover,
+html body button.register-btn:not(:disabled):hover,
+html body a.login-btn:hover,
+html body a.register-btn:hover,
+html body button.add-button:not(:disabled):hover,
+html body button.save-btn:not(:disabled):hover,
+html body button.edit-btn:not(:disabled):hover,
+html body a.shop-btn:hover,
+html body a.card-action:hover,
+html body a.action-button.primary:hover {
+  background-color: var(--btn-red-hover) !important;
+  border-color: var(--btn-red-hover) !important;
+  color: #fff !important;
+  box-shadow: 0 4px 10px rgb(0 0 0 / 18%) !important;
+  transform: translateY(-1px);
+}
+
+html body button.primary-btn:not(:disabled):active,
+html body a.primary-btn:active,
+html body button.submit-btn:not(:disabled):active,
+html body button.add-cart:not(:disabled):active,
+html body button.detail-add-cart:not(:disabled):active,
+html body a.detail-add-cart:active,
+html body button.login-btn:not(:disabled):active,
+html body button.register-btn:not(:disabled):active,
+html body a.login-btn:active,
+html body a.register-btn:active,
+html body button.add-button:not(:disabled):active,
+html body button.save-btn:not(:disabled):active,
+html body button.edit-btn:not(:disabled):active,
+html body a.shop-btn:active,
+html body a.card-action:active,
+html body a.action-button.primary:active {
+  background-color: var(--btn-red-active) !important;
+  border-color: var(--btn-red-active) !important;
+  color: #fff !important;
+  box-shadow: inset 0 2px 4px rgb(0 0 0 / 24%) !important;
+  transform: translateY(0) scale(0.98);
+}
+
+html body a.product-card-link:hover .view-details {
+  background-color: var(--btn-red-hover) !important;
+  box-shadow: 0 4px 10px rgb(0 0 0 / 18%) !important;
+  transform: translateY(-1px);
+}
+
+html body a.product-card-link:active .view-details {
+  background-color: var(--btn-red-active) !important;
+  box-shadow: inset 0 2px 4px rgb(0 0 0 / 24%) !important;
+  transform: translateY(0) scale(0.98);
+}
+
+html body .nav-links a:hover,
+html body .detail-nav-links a:hover,
+html body .dashboard-header nav > a:hover,
+html body .footer-column > a:hover,
+html body .footer-bottom a:hover {
+  color: var(--btn-red-hover) !important;
+  text-decoration-color: currentColor;
+}
+
+html body .nav-links a:active,
+html body .detail-nav-links a:active,
+html body .dashboard-header nav > a:active,
+html body .footer-column > a:active,
+html body .footer-bottom a:active {
+  color: var(--btn-black) !important;
+}
+
+html body button:disabled,
+html body input[type='button']:disabled,
+html body input[type='submit']:disabled,
+html body input[type='reset']:disabled {
+  background-color: #d1d1d1 !important;
+  border-color: #c4c4c4 !important;
+  color: #666 !important;
+  box-shadow: none !important;
+  cursor: not-allowed;
+  transform: none !important;
+  transition: none;
+}
+
+html body button:disabled:hover,
+html body input[type='button']:disabled:hover,
+html body input[type='submit']:disabled:hover,
+html body input[type='reset']:disabled:hover {
+  background-color: #d1d1d1 !important;
+  border-color: #c4c4c4 !important;
+  color: #666 !important;
+  box-shadow: none !important;
+  transform: none !important;
 }

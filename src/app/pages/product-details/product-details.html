@@ -19,7 +19,7 @@
       <div class="detail-media-column">
         <div class="detail-image">
           <img
-            [ngSrc]="selectedProduct.image"
+            [ngSrc]="imageSrc(selectedProduct.imageUrl)"
             [alt]="selectedProduct.name"
             [width]="selectedProduct.imageWidth"
             [height]="selectedProduct.imageHeight"

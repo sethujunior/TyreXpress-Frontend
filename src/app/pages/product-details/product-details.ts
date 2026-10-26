@@ -12,6 +12,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Product } from '../product-catalog';
 import { ProductApiService } from '../../services/product-api';
 import { CartService } from '../../services/cart';
+import { productImageSrc } from '../../shared/product-image';
 
 interface PriceParts {
   rands: string;
@@ -58,6 +59,10 @@ export class ProductDetails implements OnInit {
     return price === null ? null : this.splitPrice(price * this.quantity());
   });
 
+  imageSrc(imageUrl: string | null): string {
+    return productImageSrc(imageUrl);
+  }
+
   ngOnInit(): void {
     this.productApi.getAllProducts().subscribe({
       next: (products) => {
@@ -100,7 +105,7 @@ export class ProductDetails implements OnInit {
   onImageError(event: Event): void {
     const image = event.currentTarget;
 
-    if (image instanceof HTMLImageElement) {
+    if (image instanceof HTMLImageElement && !image.src.endsWith('/product-placeholder.svg')) {
       image.src = '/assets/images/product-placeholder.svg';
     }
   }
