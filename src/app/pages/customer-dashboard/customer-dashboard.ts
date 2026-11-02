@@ -9,6 +9,10 @@ interface LoggedInUser {
   role: string;
 }
 
+interface CustomerResponse {
+  customerId: number;
+}
+
 interface CustomerOrder {
   orderId: number;
   totalAmount: number;
@@ -33,11 +37,9 @@ export class CustomerDashboard implements OnInit {
   private readonly cartService = inject(CartService);
   readonly cartCount = this.cartService.itemCount;
 
-  constructor(
-    private router: Router,
-    private http: HttpClient,
-    private cdr: ChangeDetectorRef,
-  ) {}
+  private readonly router = inject(Router);
+  private readonly http = inject(HttpClient);
+  private readonly cdr = inject(ChangeDetectorRef);
 
   ngOnInit(): void {
     const storedUser = localStorage.getItem('user');
@@ -47,33 +49,58 @@ export class CustomerDashboard implements OnInit {
       return;
     }
 
+    let user: LoggedInUser;
+
     try {
-      const user: LoggedInUser = JSON.parse(storedUser);
-
-      if (!user.userId || user.role !== 'CUSTOMER') {
-        this.router.navigate(['/login']);
-        return;
-      }
-
-      this.email = user.email;
-
-      this.loadOrders(String(user.userId));
+      user = JSON.parse(storedUser);
     } catch {
       this.router.navigate(['/login']);
+      return;
     }
+
+    if (!user.userId || user.role !== 'CUSTOMER') {
+      this.router.navigate(['/login']);
+      return;
+    }
+
+    this.email = user.email;
+    this.loadCustomerOrders(user.userId);
   }
 
-  loadOrders(customerId: string): void {
+  private loadCustomerOrders(userId: number): void {
     this.loadingOrders = true;
     this.ordersError = '';
 
+    // First, get the actual Customer ID for this user.
+    this.http.get<CustomerResponse>(`http://localhost:8080/customers/by-user/${userId}`).subscribe({
+      next: (customer) => {
+        if (!customer?.customerId) {
+          this.ordersError = 'Customer profile not found.';
+          this.loadingOrders = false;
+          this.cdr.markForCheck();
+          return;
+        }
+
+        // Then load orders using Customer.customerId.
+        this.loadOrders(String(customer.customerId));
+      },
+      error: (error) => {
+        console.error('Failed to load customer profile:', error);
+        this.ordersError = 'Unable to load your customer profile.';
+        this.loadingOrders = false;
+        this.cdr.markForCheck();
+      },
+    });
+  }
+
+  loadOrders(customerId: string): void {
     this.http
       .get<CustomerOrder[]>(
         `http://localhost:8080/orders/customer/${encodeURIComponent(customerId)}`,
       )
       .subscribe({
         next: (orders) => {
-          this.orders = orders;
+          this.orders = orders ?? [];
           this.loadingOrders = false;
           this.cdr.markForCheck();
         },

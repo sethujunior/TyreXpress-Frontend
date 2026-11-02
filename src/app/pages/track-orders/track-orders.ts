@@ -1,7 +1,12 @@
 import { Component, OnInit, ChangeDetectorRef, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
+import { HttpClient } from '@angular/common/http';
 import { CartService } from '../../services/cart';
 import { OrderService, Order } from '../../services/order';
+
+interface CustomerResponse {
+  customerId: number;
+}
 
 @Component({
   selector: 'app-track-orders',
@@ -15,6 +20,7 @@ export class TrackOrders implements OnInit {
   private readonly router = inject(Router);
   private readonly cdr = inject(ChangeDetectorRef);
   private readonly cartService = inject(CartService);
+  private readonly http = inject(HttpClient);
 
   readonly cartCount = this.cartService.itemCount;
 
@@ -47,7 +53,28 @@ export class TrackOrders implements OnInit {
       return;
     }
 
-    this.loadOrders(String(user.userId));
+    // Retrieve the actual Customer ID for this logged-in user.
+    this.http
+      .get<CustomerResponse>(`http://localhost:8080/customers/by-user/${user.userId}`)
+      .subscribe({
+        next: (customer) => {
+          if (!customer?.customerId) {
+            this.errorMessage = 'Customer profile not found.';
+            this.loading = false;
+            this.cdr.markForCheck();
+            return;
+          }
+
+          // Fetch orders using Customer.customerId.
+          this.loadOrders(String(customer.customerId));
+        },
+        error: (error) => {
+          console.error('Failed to load customer profile:', error);
+          this.errorMessage = 'Unable to load your customer profile.';
+          this.loading = false;
+          this.cdr.markForCheck();
+        },
+      });
   }
 
   loadOrders(customerId: string): void {
@@ -56,8 +83,8 @@ export class TrackOrders implements OnInit {
 
     this.orderService.getOrdersByCustomer(customerId).subscribe({
       next: (orders) => {
-        this.orders = orders;
-        this.selectedOrder = orders.length > 0 ? orders[0] : null;
+        this.orders = orders ?? [];
+        this.selectedOrder = this.orders.length > 0 ? this.orders[0] : null;
         this.loading = false;
         this.cdr.markForCheck();
       },
