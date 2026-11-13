@@ -3,6 +3,7 @@ import { Router, RouterLink } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
 import { forkJoin, switchMap, of } from 'rxjs';
+import { AuthService } from '../../services/auth';
 
 type AdminTab = 'products' | 'orders' | 'customers';
 type ProductCategory = 'TYRE' | 'RIM';
@@ -118,6 +119,7 @@ export class AdminDashboard implements OnInit {
     private router: Router,
     private http: HttpClient,
     private cdr: ChangeDetectorRef,
+    private authService: AuthService,
   ) {}
 
   ngOnInit(): void {
@@ -538,6 +540,7 @@ export class AdminDashboard implements OnInit {
   }
 
   logout(): void {
+    this.authService.logout();
     localStorage.removeItem('user');
     this.router.navigate(['/login']);
   }

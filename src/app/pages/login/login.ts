@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
+import { AuthService } from '../../services/auth';
 
 @Component({
   selector: 'app-login',
@@ -19,6 +20,7 @@ export class Login {
   constructor(
     private http: HttpClient,
     private router: Router,
+    private authService: AuthService,
   ) {}
 
   login() {
@@ -31,7 +33,10 @@ export class Login {
 
     this.http.post<any>('http://localhost:8080/users/login', loginRequest).subscribe({
       next: (user) => {
+        this.authService.setCredentials(this.email, this.password);
+
         localStorage.setItem('user', JSON.stringify(user));
+
         if (user.role === 'CUSTOMER') {
           this.router.navigate(['/customer-dashboard']);
         } else if (user.role === 'ADMIN') {
